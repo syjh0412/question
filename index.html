@@ -1343,6 +1343,107 @@
   #trn .tmk ul{margin:4px 0 0 16px;padding:0;}
   #trn .nx{width:100%;margin-top:10px;background:none;border:1.5px solid #4ade80;color:#bbf7d0;border-radius:10px;padding:11px;font-weight:800;}
   .tool button.go{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:#d9a441;color:#1b1406;border:0;border-radius:9px;padding:8px 13px;font-weight:800;font-size:13px;}
+  /* ───────── 📝 정기시험 연습실 (아라호 2 시험 연습 구간 이식 · 시험지는 흰 종이) ───────── */
+  #exm{position:fixed;inset:0;z-index:996;background:#0f1a27;display:none;flex-direction:column;color:#e6eef7;word-break:keep-all;}
+  #exm.on{display:flex;}
+  #exm .th{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #2a3d55;}
+  #exm .th b{font-size:16px;} #exm .th .pg{font-size:12.5px;color:#9fb3c8;margin-left:4px;}
+  #exm .th button{margin-left:auto;background:none;border:1px solid #5b7390;color:#cfdbe7;border-radius:8px;padding:6px 12px;font-weight:700;font-size:14px;}
+  #exm .bd{flex:1;overflow-y:auto;padding:8px 14px 60px;width:100%;margin:0 auto;box-sizing:border-box;-webkit-overflow-scrolling:touch;}
+  #exm .bd>*{max-width:900px;margin-left:auto !important;margin-right:auto !important;}
+  #exm .xintro{font-size:13px;color:#9fb3c8;line-height:1.55;margin:6px 2px 10px;}
+  #exm .xintro b{color:#f6e7c1;}
+  #exm .xdemo{font-size:12.5px;color:#f6e7c1;background:rgba(217,164,65,.12);border:1px dashed #d9a441;border-radius:10px;padding:7px 10px;margin:4px 0 10px;}
+  #exm .xmodes{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px;}
+  #exm .xmodes button{flex:1 1 200px;background:rgba(255,255,255,.06);border:1px solid #2a3d55;color:#cfdbe7;border-radius:10px;padding:10px 8px;font-size:14px;display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;}
+  #exm .xmodes button.on{background:#fff;border-color:#fff;color:#16243a;}
+  #exm .xmodes button:disabled{opacity:.55;cursor:default;}
+  #exm .pill{display:inline-block;border-radius:999px;padding:0 9px;font-size:12px;border:1px solid #5b7390;color:#9fb3c8;font-weight:700;}
+  #exm .pill.g{border-color:#3f8f6b;color:#3f8f6b;background:#e6f4ec;} #exm .pill.w{border-color:#c8781f;color:#c8781f;background:#fdf3e6;}
+  #exm .xmodes button:not(.on) .pill.g{background:transparent;color:#4ade80;border-color:#4ade80;} #exm .xmodes button:not(.on) .pill.w{background:transparent;color:#f0b25b;border-color:#f0b25b;}
+  #exm .xcard{background:rgba(255,255,255,.045);border:1px solid #2a3d55;border-radius:12px;padding:12px 14px;margin:8px auto;}
+  #exm .xcard h3{font-size:15px;color:#fff;margin:0 0 6px;}
+  #exm .xcard p,#exm .xcard li{font-size:13px;color:#b4c3d3;line-height:1.6;}
+  #exm .xcard b{color:#f6e7c1;}
+  #exm .xsteps{list-style:none;padding:0;margin:4px 0 0;counter-reset:s;}
+  #exm .xsteps li{counter-increment:s;position:relative;padding:6px 0 6px 34px;border-bottom:1px dashed #2a3d55;}
+  #exm .xsteps li:last-child{border-bottom:0;}
+  #exm .xsteps li::before{content:counter(s);position:absolute;left:0;top:6px;width:24px;height:24px;border-radius:50%;background:#d9a441;color:#1b1406;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;}
+  #exm .xbtn{border-radius:9px;padding:10px 14px;font-weight:800;font-size:14px;min-height:44px;}
+  #exm .xbtn.p{background:#d9a441;color:#1b1406;border:0;} #exm .xbtn.g{background:#16263a;color:#e6eef7;border:1.5px solid #3b5372;}
+  #exm .xbtn.s{background:#e8f3fb;color:#1d4f78;border:1.5px solid #2b6ea3;}
+  #exm .xbtn:disabled{opacity:.45;cursor:default;}
+  #exm .xdots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:4px auto 8px;}
+  #exm .xdots button{flex:none;width:38px;height:38px;padding:0;border-radius:50%;border:1.5px solid #3b5372;background:#16263a;color:#cfdbe7;font-weight:800;font-size:14px;}
+  #exm .xdots button.ok{border-color:#4ade80;background:#14532d;color:#fff;}
+  #exm .xdots button.cur{box-shadow:0 0 0 3px #d9a441;}
+  #exm .xdots.ess button{width:auto;min-width:46px;border-radius:19px;padding:0 10px;}
+  #exm .xbar{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-top:6px;color:#cfdbe7;}
+  #exm .xprog{display:grid;gap:5px;margin-top:8px;} #exm .xprog>div{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#cfdbe7;}
+  #exm .xtoast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#16243a;color:#fff;border:1px solid #d9a441;border-radius:12px;padding:10px 16px;font-size:14px;font-weight:700;z-index:999;max-width:90vw;box-shadow:0 6px 20px rgba(0,0,0,.35);}
+  /* 시험지 — 흰 종이 위 검은 글씨 */
+  .xpaper{color-scheme:light;background:#fff;color:#111;border-radius:6px;padding:18px 20px;box-shadow:0 1px 0 #cfd6de,0 8px 24px rgba(0,0,0,.25);line-height:1.7;font-size:16px;margin-top:6px;}
+  .xpaper.one{max-width:880px;}
+  .xhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:2px solid #111;padding-bottom:8px;margin-bottom:6px;font-size:15px;}
+  .xcols{columns:2 400px;column-gap:30px;column-rule:1px solid #bbb;}
+  .xq{break-inside:avoid;padding:12px 2px 16px;border-bottom:1px dashed #bbb;}
+  .xpaper.one .xq{border-bottom:0;}
+  .xtop{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:28px;}
+  .xtopic{font-size:12px;color:#555;border:1px solid #bbb;border-radius:99px;padding:1px 10px;}
+  .xtry{font-size:12.5px;color:#a15c0e;}
+  .xstamp{color:#1f7a4d;border:2px solid #1f7a4d;border-radius:8px;padding:1px 10px;font-weight:800;font-size:14px;background:#e6f4ec;transform:rotate(-4deg);display:inline-block;}
+  .xstem{margin:6px 0;} .xstem .qn{margin-right:6px;font-size:17px;} .xq2{margin:8px 0 4px;} .xp{color:#555;font-size:14px;}
+  .xfig{margin:10px 0;text-align:center;color:#111;}
+  .xfig svg{max-width:100%;height:auto;}
+  .xproc{border:1px solid #111;padding:8px 12px;margin:8px 0;text-align:left;font-size:15px;line-height:1.65;}
+  .xproc .h{font-weight:700;}
+  .xlist{text-align:left;margin:6px 0;padding:6px 10px;border:1px solid #111;font-size:15px;line-height:1.8;}
+  .xbogi{border:1.5px solid #333;border-radius:4px;padding:16px 12px 8px;margin:16px 0 10px;position:relative;}
+  .xbogi>.lb{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#fff;padding:0 12px;font-weight:700;letter-spacing:.2em;font-size:15px;}
+  .xbl{display:flex;gap:8px;align-items:center;margin:4px 0;} .xbl .t{flex:1;}
+  .xpaper button{font-size:15px;min-height:40px;color:#111;font-weight:700;}
+  .xox{display:flex;gap:4px;flex:0 0 auto;}
+  .xox button{min-height:38px;min-width:42px;padding:0 8px;border-radius:8px;border:1.5px solid #b9c2cc;background:#fff;color:#888;font-weight:900;}
+  .xox button.o.on{background:#1f7a4d;color:#fff;border-color:#1f7a4d;} .xox button.x.on{background:#b3261e;color:#fff;border-color:#b3261e;}
+  .xjudge{flex:0 0 auto;font-weight:900;font-size:18px;padding:0 8px;} .xjudge.o{color:#1f7a4d;} .xjudge.x{color:#b3261e;}
+  .xwhy{font-size:14px;color:#2c3e57;background:#f1f5f9;border-radius:6px;padding:6px 10px;margin:2px 0 8px;}
+  .xopts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;} .xopts.col{flex-direction:column;flex-wrap:nowrap;}
+  .xorow{display:flex;gap:6px;align-items:stretch;} .xorow .xopt{flex:1;text-align:left;}
+  .xopt{padding:6px 14px;border-radius:8px;border:1.5px solid #b9c2cc;background:#fff;transition:opacity .2s;font-weight:500 !important;}
+  .xopt.cut{text-decoration:line-through;opacity:.35;} .xopt.no{border-color:#b3261e;background:#fbe9e7;}
+  .xopt.ok,.xopt.ok:disabled{border-color:#1f7a4d;background:#e3f4ea;font-weight:800 !important;opacity:1;}
+  .xopt:disabled{cursor:default;} .xopt:disabled:not(.ok):not(.bad){opacity:.45;}
+  .xopt.sel{border-color:#111;background:#111;color:#fff;font-weight:800 !important;}
+  .xopt.bad,.xopt.bad:disabled{border-color:#b3261e;background:#fbe9e7;opacity:1;text-decoration:line-through;}
+  .xstrike{flex:0 0 auto;min-width:42px;padding:0 8px;border-radius:8px;border:1.5px dashed #b9c2cc;background:transparent;color:#999;}
+  .xstrike.on{border-style:solid;border-color:#b3261e;color:#b3261e;}
+  .xtbl{border-collapse:collapse;margin:8px auto;font-size:15px;} .xtbl th,.xtbl td{border:1px solid #444;padding:5px 10px;text-align:center;} .xtbl th{background:#eef1f4;font-weight:700;}
+  .xtbl.pick td:first-child,.xtbl.pick th:first-child,.xtbl.pick .xs{border:0;background:transparent;padding:3px;}
+  .xtbl .xnum{min-width:44px;padding:0 8px;} .xtbl tr.cut td:not(.xs){text-decoration:line-through;opacity:.35;} .xtbl tr.ok td{font-weight:800;color:#1f7a4d;}
+  .xfb{margin-top:10px;border-radius:10px;padding:10px 14px;font-size:15px;} .xfb.ok{background:#e3f4ea;border:1.5px solid #1f7a4d;} .xfb.no{background:#fff4e0;border:1.5px solid #c77700;}
+  .xpaper .small{font-size:13.5px;color:#555;}
+  .xwide{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .xgrp{margin:6px 0;line-height:1.7;} .xgrpbox{break-inside:avoid;padding-top:12px;}
+  .xw{cursor:pointer;border-radius:4px;transition:background .15s;} .xw:hover{background:#f3ecd2;}
+  .xw.xk.on,mark.xhl{background:#ffe76a;color:#111;border-radius:4px;padding:0 2px;box-shadow:0 2px 0 #c9a800;}
+  .xw.miss{background:#f6d5d1;text-decoration:line-through;}
+  .xstage{margin:14px 0 6px;padding:8px 12px;border-left:5px solid #16243a;background:#f1f5f9;border-radius:4px;font-size:15px;}
+  .xstage.s1{border-color:#c9a800;background:#fff8d6;}
+  .xkl{margin:8px 0 0;padding-left:20px;font-size:14px;} .xkl li{margin:3px 0;}
+  .xknotes{margin:10px 0;font-size:14px;} .xknotes summary{cursor:pointer;color:#555;}
+  .xshow{margin-left:8px;min-height:34px !important;padding:2px 12px;border-radius:8px;border:1.5px solid #c9a800;background:#fff;}
+  .xres{font-weight:900;} .xres.o{color:#1f7a4d;} .xres.x{color:#b3261e;}
+  .xnav{display:flex;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap;}
+  .xpaper .xnav .xbtn{flex:1 1 140px;}
+  .xpaper .xbtn.g{background:#fff;color:#16243a;border:1.5px solid #b9c2cc;} .xpaper .xbtn.p{background:#16243a;color:#fff;border:0;}
+  .xpaper .xbtn.s{background:#e8f3fb;color:#1d4f78;border:1.5px solid #2b6ea3;}
+  .xta{width:100%;min-height:96px;margin:6px 0;background:#fff;color:#111;border:1.5px solid #b9c2cc;border-radius:8px;padding:10px 12px;font:inherit;font-size:15.5px;line-height:1.6;}
+  .xta[readonly]{background:#f1f5f9;}
+  .xpick{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0;} .xpick label{display:flex;gap:6px;align-items:center;color:#111;font-size:15px;}
+  .xpick select{font:inherit;color:#111;background:#fff;border:1.5px solid #b9c2cc;border-radius:8px;padding:6px 10px;width:auto;font-size:15px;}
+  .xck{list-style:none;padding:0;margin:6px 0 0;} .xck li{padding:2px 0;font-size:14px;} .xck .y::before{content:"✔ ";color:#1f7a4d;} .xck .n::before{content:"✦ ";color:#c77700;}
+  .xrub{width:100%;} .xrub input{width:24px;height:24px;accent-color:#1f7a4d;margin:0;padding:0;}
+  @media (max-width:600px){ .xpaper{padding:14px 12px;font-size:15.5px;} .xox button{min-width:38px;} .xtbl{font-size:14px;} .xtbl th,.xtbl td{padding:4px 6px;} }
 </style>
 </head>
 <body>
@@ -1437,6 +1538,11 @@
     <div id="paneMat" class="hide narrow">
       <div class="tools" id="tools">
         <div class="ttl">수사 도구</div>
+        <div class="tool">
+          <h3>📝 정기시험 연습실</h3>
+          <div class="d">힘의 작용 단원 정기시험 형식 연습 — 선택형 21문항(주제마다 3문항)을 한 문제씩 조건 찾기 → ○/✕ 판단 → 답 고르기로 풀고, 다 맞히면 실전 모드가 열려요. 논술형 3문항도 있어요.</div>
+          <button class="go" type="button" onclick="exmOpen()">연습 시작 →</button>
+        </div>
         <div class="tool">
           <h3>📍 현장 단서 수집소</h3>
           <div class="d">학교에서 찍은 사진과 발견한 단서를 모둠별로 올리는 곳입니다.</div>
@@ -1603,6 +1709,7 @@
             <option value="cp">🍬 쿠폰 지급</option>
             <option value="ct">🤝 기여 돌아보기</option>
             <option value="tr">🎯 힘 그리기 훈련</option>
+            <option value="ex">📝 시험 연습</option>
           </select>
           <button class="ghost" id="tReload">새로고침</button>
           <button class="ghost" id="tPrint">인쇄</button>
@@ -1630,6 +1737,11 @@
     </div>
     <div class="rbody" id="ruleBody"></div>
   </div>
+</div>
+
+<div id="exm">
+  <div class="th"><b>📝 정기시험 연습실</b><span class="pg" id="exmPg"></span><button id="exmX">닫기</button></div>
+  <div class="bd" id="exmBd"></div>
 </div>
 
 <div id="trn">
@@ -5957,6 +6069,7 @@ function tLoad(){
   var box=$('tBody');
   box.innerHTML='<div class="empty">불러오는 중...</div>';
   var v=$('tView').value;
+  if(v==='ex'){ xTeacher(); return; }
   var fail=function(err){ box.innerHTML='<div class="empty">'+err+'</div>'; };
   if(v==='ai'){
     box.innerHTML='<div class="empty">질문을 읽고 정리하는 중입니다. 20초쯤 걸립니다...</div>';
@@ -7495,6 +7608,748 @@ function trnMy3(box){
     trnPost('myr',{t:TM.team,src:p?(TRN_CARDKIND[p.type]||p.type):'스스로',ct:p?String(p.text||'').slice(0,60):'',w:w.slice(0,100),j:st.j,r:r.slice(0,200)});
   };
 }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   📝 정기시험 연습실 — Ⅴ. 힘의 작용 (천재(정) 154~183쪽 · [9과05-01]~[9과05-04])
+   아라호 2(araho-earthmoon)의 ‘시험 연습’ 구간을 이식하고, 문항·그림 데이터만 힘 단원으로 바꿈.
+   ① 한 문제씩: 조건 찾기 → ①~⑤(ㄱ~ㄷ) 모두 ○/✕ 판단 → 답 고르기
+   ② 21문항을 모두 맞히면 실전 모드: 시험지처럼 쭉 풀고 제출한 뒤 채점
+   ③ 논술형: 조건 찾기 → 쓰기 + 자동 점검 → 제출 → 예시 답안·채점 기준으로 스스로 채점
+   실제 정기시험과 형식은 같게, 자료·수치·묻는 내용은 다르게 만든 연습 문항입니다.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ── 그림 도구 (교과서·시험지처럼 흰 종이 위 검은 선, 회색 물체) ── */
+var XFONT="Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif";
+function xsvg(w,h,body,mw){return '<svg viewBox="0 0 '+w+' '+h+'" width="'+(mw||w)+'" style="max-width:100%;height:auto;display:block;margin:0 auto" font-family="'+XFONT+'">'+body+'</svg>';}
+function xt(x,y,s,o){o=o||{};return '<text x="'+(+x).toFixed(1)+'" y="'+(+y).toFixed(1)+'" font-size="'+(o.size||15)+'" text-anchor="'+(o.anchor||'middle')+'" font-weight="'+(o.bold?700:400)+'" fill="'+(o.fill||'#111')+'">'+s+'</text>';}
+function xArrow(x1,y1,x2,y2,o){o=o||{};var w=o.w||3,hl=o.head||12,hw=o.hw||7,a=Math.atan2(y2-y1,x2-x1),bx=x2-hl*Math.cos(a),by=y2-hl*Math.sin(a),
+ px=-Math.sin(a)*hw,py=Math.cos(a)*hw,c=o.color||'#111';
+ return '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+bx.toFixed(1)+'" y2="'+by.toFixed(1)+'" stroke="'+c+'" stroke-width="'+w+'"/>'+
+  '<path d="M'+x2.toFixed(1)+','+y2.toFixed(1)+' L'+(bx+px).toFixed(1)+','+(by+py).toFixed(1)+' L'+(bx-px).toFixed(1)+','+(by-py).toFixed(1)+'z" fill="'+c+'"/>';}
+function xGrid(x0,y0,cols,rows,c){var b='';for(var i=0;i<=cols;i++)b+='<line x1="'+(x0+i*c)+'" y1="'+y0+'" x2="'+(x0+i*c)+'" y2="'+(y0+rows*c)+'" stroke="#b5b5b5" stroke-width="1"/>';
+ for(var j=0;j<=rows;j++)b+='<line x1="'+x0+'" y1="'+(y0+j*c)+'" x2="'+(x0+cols*c)+'" y2="'+(y0+j*c)+'" stroke="#b5b5b5" stroke-width="1"/>';return b;}
+function xBox(x,y,w,h,lab,size){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#d4d4d4" stroke="#111" stroke-width="1.6"/>'+(lab?xt(x+w/2,y+h/2+(size||15)*0.36,lab,{size:size||15}):'');}
+function xGround(x1,x2,y){var b='<line x1="'+x1+'" y1="'+y+'" x2="'+x2+'" y2="'+y+'" stroke="#111" stroke-width="2"/>';return b;}
+function xSpring(x1,y,x2,n,amp,vert){ /* 지그재그 용수철: 가로(x1→x2, 높이 y) 또는 세로(vert: x=y, y1=x1→y2=x2) */
+ var pts=[],L=x2-x1,i;pts.push([x1,0]);pts.push([x1+L*0.06,0]);
+ for(i=0;i<n;i++){var t=0.06+0.88*(i+0.5)/n;pts.push([x1+L*t,(i%2?1:-1)*amp]);}
+ pts.push([x1+L*0.94,0]);pts.push([x2,0]);
+ return '<polyline fill="none" stroke="#111" stroke-width="1.6" points="'+pts.map(function(p){return vert?(y+p[1]).toFixed(1)+','+p[0].toFixed(1):p[0].toFixed(1)+','+(y+p[1]).toFixed(1);}).join(' ')+'"/>';}
+function xGraph(g){ /* 교과서식 그래프: 원점 0, 눈금, 점선 보조선, 직선 */
+ var W=g.W||380,H=g.H||270,L=58,T=18,PW=W-L-30,PH=H-T-52,X=function(v){return L+PW*v/g.xmax;},Y=function(v){return T+PH-PH*v/g.ymax;};
+ var b='';
+ (g.xt||[]).forEach(function(v){b+='<line x1="'+X(v)+'" y1="'+T+'" x2="'+X(v)+'" y2="'+(T+PH)+'" stroke="#e1e1e1"/>';});
+ (g.yt||[]).forEach(function(v){b+='<line x1="'+L+'" y1="'+Y(v)+'" x2="'+(L+PW)+'" y2="'+Y(v)+'" stroke="#e1e1e1"/>';});
+ (g.guides||[]).forEach(function(p){b+='<path d="M'+L+','+Y(p[1]).toFixed(1)+' H'+X(p[0]).toFixed(1)+' V'+(T+PH)+'" fill="none" stroke="#777" stroke-dasharray="4 4"/>';});
+ b+='<line x1="'+L+'" y1="'+(T+PH)+'" x2="'+(L+PW+12)+'" y2="'+(T+PH)+'" stroke="#111" stroke-width="1.6"/><line x1="'+L+'" y1="'+(T+PH)+'" x2="'+L+'" y2="'+(T-6)+'" stroke="#111" stroke-width="1.6"/>';
+ (g.xt||[]).forEach(function(v){b+='<line x1="'+X(v)+'" y1="'+(T+PH)+'" x2="'+X(v)+'" y2="'+(T+PH+5)+'" stroke="#111"/>'+(v?xt(X(v),T+PH+20,v,{size:14}):'');});
+ (g.yt||[]).forEach(function(v){if(v===0)return;b+='<line x1="'+(L-5)+'" y1="'+Y(v)+'" x2="'+L+'" y2="'+Y(v)+'" stroke="#111"/>'+xt(L-8,Y(v)+5,v,{size:14,anchor:'end'});});
+ b+=xt(L-8,T+PH+20,'0',{size:14,anchor:'end'});
+ (g.lines||[]).forEach(function(l){b+='<line x1="'+X(l.p[0][0])+'" y1="'+Y(l.p[0][1])+'" x2="'+X(l.p[1][0]).toFixed(1)+'" y2="'+Y(l.p[1][1]).toFixed(1)+'" stroke="#111" stroke-width="2.4"/>'+xt(X(l.lab[1]),Y(l.lab[2]),l.lab[0],{size:16,bold:1});});
+ b+=xt(L+PW/2,H-8,g.xl,{size:14})+'<text x="16" y="'+(T+PH/2)+'" font-size="14" text-anchor="middle" transform="rotate(-90 16 '+(T+PH/2)+')" fill="#111">'+g.yl+'</text>';
+ return xsvg(W,H,b,W);}
+function xTable(head,rows){return '<table class="xtbl"><tr>'+head.map(function(h){return '<th>'+h+'</th>';}).join('')+'</tr>'+rows.map(function(r){return '<tr>'+r.map(function(c,i){return i===0?'<th>'+c+'</th>':'<td>'+c+'</td>';}).join('')+'</tr>';}).join('')+'</table>';}
+function xList(items){return '<div class="xlist">'+items.map(function(s){return '<div>'+s+'</div>';}).join('')+'</div>';}
+
+/* ── 1. 힘의 표현과 평형 ── */
+function xf11(){ /* 모눈 한 칸 2 N, 점 P에서 A(오른쪽 3칸) · B(위쪽 2칸) */
+ var c=40,b=xGrid(0,0,8,6,c);
+ b+=xBox(40,120,80,80,'물체',16);
+ b+=xArrow(120,120,240,120,{w:3.2})+xArrow(120,120,120,40,{w:3.2});
+ b+='<circle cx="120" cy="120" r="5" fill="#111"/>'+xt(108,112,'P',{size:17,bold:1,anchor:'end'});
+ b+=xt(250,116,'A',{size:18,bold:1,anchor:'start'})+xt(132,44,'B',{size:18,bold:1,anchor:'start'});
+ return xsvg(320,240,b,320);}
+function xf12(){ /* 모눈 한 칸 5 N, 정지한 상자에 F1(왼쪽 3칸) · F2(오른쪽 3칸) */
+ var c=30,b=xGrid(0,0,12,4,c);
+ b+=xBox(150,30,60,60,'상자',15)+'<line x1="0" y1="90" x2="360" y2="90" stroke="#111" stroke-width="2.4"/>';
+ b+=xArrow(150,60,60,60,{w:3.2})+xArrow(210,60,300,60,{w:3.2});
+ b+=xt(70,50,'F₁',{size:17,bold:1})+xt(290,50,'F₂',{size:17,bold:1});
+ return xsvg(360,120,b,360);}
+function xf13(){ /* 모눈 위 물체에 두 힘 ①~⑤ (모눈 한 칸 1 N) */
+ var c=18,PW=162,PH=126,G=16,b='';
+ var P=[[0,0],[1,0],[2,0],[0.5,1],[1.5,1]];
+ var D=[
+  [[108,63,108+3*c,63],[54,63,54-2*c,63]],             /* ① 오른쪽 3, 왼쪽 2 */
+  [[108,54,108+3*c,54],[108,72,108+2*c,72]],           /* ② 오른쪽 3, 오른쪽 2 */
+  [[108,45,108+3*c,45],[54,81,54-3*c,81]],             /* ③ 오른쪽 3, 왼쪽 3 (다른 직선) */
+  [[81,36,81,36-2*c],[81,90,81,90+2*c]],               /* ④ 위 2, 아래 2 (같은 직선) */
+  [[108,63,108+2*c,63],[81,36,81,36-2*c]]];            /* ⑤ 오른쪽 2, 위 2 */
+ D.forEach(function(ar,i){var ox=P[i][0]*(PW+G),oy=P[i][1]*(PH+40);
+  b+='<g transform="translate('+ox+','+oy+')">'+xGrid(0,0,9,7,c)+'<rect x="54" y="36" width="54" height="54" fill="#d4d4d4" stroke="#111" stroke-width="1.6"/>';
+  ar.forEach(function(a){b+=xArrow(a[0],a[1],a[2],a[3],{w:2.6,head:10,hw:6});});
+  b+=xt(PW/2,PH+26,'①②③④⑤'[i],{size:19,bold:1})+'</g>';});
+ return xsvg(3*PW+2*G,2*PH+80,b,3*PW+2*G);}
+
+/* ── 2. 중력 ── */
+function xf21(){return xTable(['측정 도구','지구','달'],[['윗접시저울(kg)','3','㉠'],['용수철저울(N)','29.4','㉡']]);}
+function xf22(){ /* 지구 위 A(위) B(오른쪽) C(아래) D(왼쪽) */
+ var cx=160,cy=140,R=82,b='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="#dfe6ee" stroke="#111" stroke-width="1.6"/>'+xt(cx,cy+6,'지구',{size:17,bold:1});
+ b+='<circle cx="'+cx+'" cy="'+cy+'" r="3" fill="#111"/>';
+ [['A',0,-1],['B',1,0],['C',0,1],['D',-1,0]].forEach(function(p){var x=cx+p[1]*(R+11),y=cy+p[2]*(R+11);
+  b+='<circle cx="'+x+'" cy="'+y+'" r="10" fill="#fff" stroke="#111" stroke-width="1.6"/>'+xt(x+p[1]*26+(p[2]?20:0),y+p[2]*24+6,p[0],{size:18,bold:1});});
+ return xsvg(320,280,b,300);}
+function xf23(){return xGraph({W:380,H:280,xmax:6,ymax:60,xt:[0,1,2,3,4,5,6],yt:[0,9.8,58.8],xl:'질량(kg)',yl:'무게(N)',
+ guides:[[6,58.8],[6,9.8]],lines:[{p:[[0,0],[6,58.8]],lab:['(가)',4.1,47]},{p:[[0,0],[6,9.8]],lab:['(나)',4.6,15]}]});}
+
+/* ── 3. 탄성력 ── */
+function xf31(){ /* (가) 밀어 압축 (나) 당겨 늘임, 점선 = 원래 길이 */
+ var b='';
+ [[0,'(가)',150,'왼쪽'],[110,'(나)',290,'오른쪽']].forEach(function(r,i){var y0=r[0]+20,y=y0+40,e=r[2];
+  b+='<rect x="40" y="'+y0+'" width="12" height="80" fill="#bbb" stroke="#111" stroke-width="1.4"/>';
+  b+='<line x1="52" y1="'+(y+28)+'" x2="390" y2="'+(y+28)+'" stroke="#111" stroke-width="1.6"/>';
+  b+=xSpring(52,y,e,10,11)+'<rect x="'+e+'" y="'+(y-16)+'" width="14" height="32" fill="#d4d4d4" stroke="#111" stroke-width="1.4"/>';
+  b+='<line x1="220" y1="'+(y0-2)+'" x2="220" y2="'+(y+24)+'" stroke="#555" stroke-dasharray="4 4"/>';
+  b+=i===0?xArrow(e+80,y,e+22,y,{w:2.6})+xt(e+51,y-22,'손이 미는 힘',{size:15}):xArrow(e+20,y,e+80,y,{w:2.6})+xt(e+50,y-22,'손이 당기는 힘',{size:15});
+  b+=xt(18,y+6,r[1],{size:17});});
+ b+=xt(220,14,'원래 길이',{size:14,fill:'#444'});
+ return xsvg(400,230,b,400);}
+function xf32(){ /* 스탠드에 매단 용수철과 추 + 표 */
+ var b='<rect x="20" y="230" width="150" height="8" fill="#111"/><rect x="30" y="20" width="7" height="212" fill="#111"/><rect x="30" y="20" width="100" height="7" fill="#111"/>';
+ b+=xSpring(27,110,150,10,10,true)+'<rect x="96" y="150" width="28" height="28" fill="#777" stroke="#111" stroke-width="1.4"/>'+xt(150,170,'추',{size:15,anchor:'start'});
+ b+='<rect x="150" y="27" width="16" height="160" fill="#fff" stroke="#111"/>';
+ for(var i=0;i<=16;i++)b+='<line x1="150" y1="'+(27+i*10)+'" x2="'+(i%5?156:160)+'" y2="'+(27+i*10)+'" stroke="#111"/>';
+ b+=xt(166,215,'자',{size:14,anchor:'middle'})+xt(72,100,'용수철',{size:15});
+ return '<div style="display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap">'+xsvg(200,245,b,170)+
+  xTable(['추의 무게(N)','0','1','2','3'],[['용수철 전체의 길이(cm)','10','12','14','16']])+'</div>';}
+function xf33(){return xGraph({W:380,H:270,xmax:8,ymax:4,xt:[0,2,4,6,8],yt:[0,1,2,3,4],xl:'용수철이 늘어난 길이(cm)',yl:'탄성력(N)',
+ lines:[{p:[[0,0],[8,4]],lab:['A',6.9,3.95]},{p:[[0,0],[8,2]],lab:['B',7.2,2.45]}]});}
+
+/* ── 4. 마찰력 ── */
+function xf41(){var b=xGround(10,350,120)+xBox(150,60,90,60,'상자',16)+xArrow(40,90,146,90,{w:3})+xt(90,80,'30 N',{size:16,bold:1});
+ for(var i=0;i<17;i++)b+='<line x1="'+(14+i*20)+'" y1="122" x2="'+(4+i*20)+'" y2="134" stroke="#111"/>';
+ return xsvg(360,140,b,340);}
+function xf42(){
+ var proc='<div class="xproc"><div class="h">[과정]</div><div>(가) 유리판 위에 나무 도막 1개를 놓고 당긴다.</div><div>(나) 나무판 위에 나무 도막 1개를 놓고 당긴다.</div><div>(다) 나무판 위에 나무 도막 2개를 겹쳐 놓고 당긴다.</div></div>';
+ var b='';[['(가)','유리판',1,'#fff'],['(나)','나무판',1,'#e7d6b8'],['(다)','나무판',2,'#e7d6b8']].forEach(function(p,i){var ox=i*140;
+  b+='<rect x="'+(ox+4)+'" y="74" width="128" height="10" fill="'+p[3]+'" stroke="#111" stroke-width="1.3"/>'+xt(ox+68,104,p[1],{size:15})+xt(ox+68,128,p[0],{size:16});
+  for(var k=0;k<p[2];k++)b+='<rect x="'+(ox+10)+'" y="'+(50-k*26)+'" width="46" height="24" fill="#d4d4d4" stroke="#111" stroke-width="1.3"/>';
+  b+='<line x1="'+(ox+56)+'" y1="62" x2="'+(ox+66)+'" y2="62" stroke="#111" stroke-width="1.4"/><rect x="'+(ox+66)+'" y="55" width="40" height="14" fill="#fff" stroke="#111" stroke-width="1.3"/>';
+  for(var j=0;j<5;j++)b+='<line x1="'+(ox+71+j*7)+'" y1="55" x2="'+(ox+71+j*7)+'" y2="61" stroke="#111"/>';
+  b+=xArrow(ox+106,62,ox+130,62,{w:2,head:8,hw:4.5});});
+ b+=xt(33,16,'나무 도막',{size:14})+xt(100,40,'용수철저울',{size:14});
+ return proc+xsvg(420,136,b,420)+'<div style="text-align:left;font-weight:700;margin-top:6px">[결과]</div>'+xTable(['과정','(가)','(나)','(다)'],[['용수철저울의 눈금(N)','0.6','1.2','2.4']]);}
+
+function xf43(){return xList(['(가) 서랍 레일에 바퀴를 단다.','(나) 자전거 체인에 기름을 칠한다.','(다) 눈이 쌓인 길에 모래를 뿌린다.','(라) 계단 끝에 미끄럼 방지 패드를 붙인다.']);}
+
+/* ── 5. 부력 ── */
+function xf52(){ /* 용수철저울 + 추 (가) 공기 중 (나) 절반 (다) 전부 */
+ var b='';[['(가)','8.0 N'],['(나)','6.5 N'],['(다)','5.0 N']].forEach(function(p,i){var ox=i*130,wy=[146,177,214][i],wl=200;
+  b+='<rect x="'+(ox+8)+'" y="292" width="112" height="7" fill="#111"/><rect x="'+(ox+8)+'" y="20" width="6" height="274" fill="#111"/><rect x="'+(ox+8)+'" y="20" width="60" height="6" fill="#111"/>';
+  b+='<line x1="'+(ox+64)+'" y1="26" x2="'+(ox+64)+'" y2="40" stroke="#111" stroke-width="1.4"/><rect x="'+(ox+44)+'" y="40" width="40" height="60" rx="4" fill="#fff" stroke="#111" stroke-width="1.5"/>';
+  b+='<rect x="'+(ox+30)+'" y="108" width="68" height="26" fill="#fff" stroke="#111" stroke-width="1.4"/>'+xt(ox+64,127,p[1],{size:17,bold:1});
+  b+='<line x1="'+(ox+64)+'" y1="100" x2="'+(ox+64)+'" y2="108" stroke="#111"/><line x1="'+(ox+64)+'" y1="134" x2="'+(ox+64)+'" y2="'+wy+'" stroke="#111" stroke-width="1.2"/>';
+  b+='<rect x="'+(ox+40)+'" y="'+wl+'" width="48" height="112" fill="#e3edf6"/>';
+  b+='<rect x="'+(ox+52)+'" y="'+wy+'" width="24" height="46" fill="#777" stroke="#111" stroke-width="1.3"/>';
+  b+='<path d="M'+(ox+38)+',150 V292 H'+(ox+90)+' V150" fill="none" stroke="#111" stroke-width="1.6"/><line x1="'+(ox+38)+'" y1="'+wl+'" x2="'+(ox+90)+'" y2="'+wl+'" stroke="#2b6ea3" stroke-width="1.2"/>';
+  b+=xt(ox+64,324,p[0],{size:18});});
+ b+=xt(64,13,'용수철저울',{size:14})+xt(92,172,'추',{size:15,anchor:'start'})+xt(92,272,'물',{size:15,anchor:'start'});
+ return xsvg(392,334,b,380);}
+
+function xf53(){return xTable(['물체','공기 중(N)','물속(N)'],[['A','5.0','3.0'],['B','5.0','4.0']]);}
+
+/* ── 6. 알짜힘 ── */
+function xf61(){var k=2.2,b=xGround(10,410,132)+'<rect x="170" y="70" width="80" height="48" fill="#d4d4d4" stroke="#111" stroke-width="1.6"/>'+xt(210,100,'수레',{size:16});
+ b+='<circle cx="188" cy="124" r="7" fill="#fff" stroke="#111" stroke-width="1.5"/><circle cx="232" cy="124" r="7" fill="#fff" stroke="#111" stroke-width="1.5"/>';
+ b+=xArrow(170,82,170-30*k,82,{w:2.6})+xArrow(170,106,170-20*k,106,{w:2.6})+xArrow(250,94,250+40*k,94,{w:2.6});
+ b+=xt(170-30*k-6,88,'A 30 N',{size:16,anchor:'end'})+xt(170-20*k-6,112,'B 20 N',{size:16,anchor:'end'})+xt(250+40*k+6,100,'C 40 N',{size:16,anchor:'start'});
+ return xsvg(420,142,b,400);}
+
+function xf62(){var s=12,b='';
+ [['(가)',[[6,1,0]],[[2,-1,0]]],['(나)',[[3,1,-12],[3,1,12]],[]],['(다)',[[1,1,0]],[[8,-1,0]]]].forEach(function(r,i){var y=34+i*82,mx=212;
+  b+=xt(20,y+6,r[0],{size:17})+'<line x1="50" y1="'+(y+28)+'" x2="400" y2="'+(y+28)+'" stroke="#111" stroke-width="1.6"/>'+xBox(mx-30,y-24,60,52,'',0);
+  r[1].forEach(function(f){b+=xArrow(mx+30,y+f[2],mx+30+f[0]*s,y+f[2],{w:2.6,head:11})+xt(mx+36+f[0]*s,y+f[2]+6,f[0]+' N',{size:16,anchor:'start'});});
+  r[2].forEach(function(f){b+=xArrow(mx-30,y+f[2],mx-30-f[0]*s,y+f[2],{w:2.6,head:11})+xt(mx-36-f[0]*s,y+f[2]+6,f[0]+' N',{size:16,anchor:'end'});});});
+ return xsvg(410,258,b,400);}
+
+/* ── 7. 운동 상태 변화 ── */
+function xf72(){return xList(['(가) 낙하 놀이 기구가 곧게 떨어진다.','(나) 대관람차가 일정한 속력으로 돌고 있다.','(다) 그네가 앞뒤로 왔다 갔다 하며 흔들린다.']);}
+function xf73(){return xList(['(가) 정지해 있던 공을 발로 찼다.','(나) 굴러오던 공을 골키퍼가 손으로 잡아 멈추었다.','(다) 날아오던 공을 머리로 받아 공이 날아가는 방향을 바꾸었다.']);}
+
+/* ── 논술 그림 ── */
+function xfn1(){return xGraph({W:380,H:270,xmax:12,ymax:6,xt:[0,2,4,6,8,10,12],yt:[0,1,2,3,4,5,6],xl:'용수철이 늘어난 길이(cm)',yl:'탄성력(N)',lines:[{p:[[0,0],[12,6]],lab:['',0,0]}]});}
+function xfn2(){var c=30,b=xGrid(0,0,8,8,c);
+ b+='<path d="M90,60 L150,60 L140,120 L100,120z" fill="#d4d4d4" stroke="#111" stroke-width="1.6"/>'+xt(120,95,'화분',{size:14});
+ b+='<rect x="30" y="120" width="180" height="14" fill="#e7d6b8" stroke="#111" stroke-width="1.4"/>'+xt(222,132,'책상',{size:14,anchor:'start'});
+ b+='<circle cx="120" cy="90" r="4" fill="#111"/>'+xArrow(120,90,120,180,{w:3.2})+xt(132,176,'중력',{size:15,bold:1,anchor:'start'});
+ return xsvg(240,240,b,240);}
+function xfn3(){var b='<line x1="20" y1="60" x2="460" y2="60" stroke="#7a5a2a" stroke-width="5"/><line x1="240" y1="40" x2="240" y2="80" stroke="#111" stroke-width="2" stroke-dasharray="4 3"/>';
+ b+=xt(240,96,'가운데 표시',{size:12.5,fill:'#444'})+xt(100,36,'청팀 (왼쪽으로 당김)',{size:14,bold:1})+xt(380,36,'백팀 (오른쪽으로 당김)',{size:14,bold:1});
+ b+=xArrow(140,78,40,78,{w:2.4})+xArrow(340,78,440,78,{w:2.4});
+ return xsvg(480,104,b,470)+xTable(['팀','학생 1','학생 2','학생 3'],[['청팀','150 N','130 N','120 N'],['백팀','140 N','160 N','120 N']]);}
+
+/* ── 문항 ── kind: bogi(보기 조합) · one(옳은 것은?) · pair(짝 짓기·분류 표) · pos(그림 번호 고르기)
+   keys: 꼼꼼히 읽어야 할 조건 [어구, 왜 중요한지] — 어구는 발문·자료 설명 글에 그대로 들어 있어야 함
+   원칙: <보기> ㄱ→ㄷ, 선택지 ①→⑤는 짧은 것부터 / 자료 (가)→(다)는 길어지게 / 그림의 기호는 문항에서 모두 언급 */
+var XSET={A:[["ㄱ"],["ㄴ"],["ㄱ","ㄷ"],["ㄴ","ㄷ"],["ㄱ","ㄴ","ㄷ"]], C:[["ㄱ"],["ㄴ"],["ㄷ"],["ㄱ","ㄴ"],["ㄴ","ㄷ"]], D:[["ㄱ"],["ㄷ"],["ㄱ","ㄴ"],["ㄱ","ㄷ"],["ㄴ","ㄷ"]]};
+var XNUM="①②③④⑤", XL=["ㄱ","ㄴ","ㄷ"], XPTS_FIRST=2, XPTS_RETRY=1;
+var XK_ALL=["있는 대로","옳은 것이 1개일 수도, 3개일 수도 있어. 개수를 짐작하지 말고 ㄱ, ㄴ, ㄷ을 모두 판단!"];
+var XK_ONE=["옳은 것은","‘옳은 것’ 하나를 고르는 문제야. ‘옳지 않은 것은?’과 헷갈리지 않기!"];
+var XG={};
+var BQ="이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?";
+var XQ=[
+ /* ── 1. 힘의 표현과 평형 ── */
+ {id:"f11",topic:"힘의 표현과 평형",pts:3,kind:"one",
+  stem:"그림은 물체의 점 P에 작용하는 두 힘 A, B를 화살표로 나타낸 것이다. 모눈 한 칸은 2 N의 힘을 나타낸다.",fig:xf11,
+  q:"이에 대한 설명으로 옳은 것은?",
+  keys:[["모눈 한 칸은 2 N","칸 수에 2 N을 곱해야 힘의 크기가 나와. 한 칸이 1 N이 아니야!"],["A, B","두 화살표가 선택지에서 모두 쓰여. 크기·방향·작용점을 하나씩 읽어 둬."],XK_ONE],
+  opts:[["A의 크기는 3 N이다.",0,"A는 모눈 3칸이고 한 칸이 2 N이므로 3 × 2 N = 6 N이다."],
+        ["B의 방향은 아래쪽이다.",0,"화살표가 향하는 쪽이 힘의 방향이다. B는 위쪽을 향한다."],
+        ["A와 B의 작용점은 모두 P이다.",1,"화살표의 시작점이 작용점이다. A와 B는 모두 점 P에서 시작한다."],
+        ["A의 크기는 B의 크기보다 2 N 작다.",0,"A는 6 N, B는 2칸 × 2 N = 4 N이다. A가 B보다 2 N 크다."],
+        ["화살표의 길이가 길수록 힘의 크기가 작다.",0,"화살표의 길이는 힘의 크기를 나타내며, 길수록 힘이 크다."]],
+  hint:"화살표의 시작점 = 작용점, 길이 = 크기, 화살표 머리 쪽 = 방향. 칸 수에 2 N을 곱해 봐."},
+ {id:"f12",topic:"힘의 표현과 평형",pts:4,kind:"bogi",set:"C",
+  stem:"그림은 수평면 위에 정지해 있는 상자에 두 힘 F₁, F₂가 작용하는 모습을 모눈 위에 나타낸 것이다. 모눈 한 칸은 5 N의 힘을 나타낸다.",fig:xf12,
+  q:BQ+" (단, 마찰은 무시한다.)",
+  keys:[["정지해 있는","정지 = 상자에 작용하는 힘들이 평형을 이루는 상태야."],["모눈 한 칸은 5 N","칸 수 × 5 N으로 힘의 크기를 구해."],["마찰은 무시한다","상자에 작용하는 수평 방향의 힘은 F₁, F₂ 둘뿐이야."],XK_ALL],
+  bogi:[["F₁의 크기는 15 N이다.",1,"F₁은 모눈 3칸이므로 3 × 5 N = 15 N이다."],
+        ["F₁과 F₂는 같은 방향으로 작용한다.",0,"F₁은 왼쪽, F₂는 오른쪽으로 작용한다. 두 힘은 서로 반대 방향이다."],
+        ["상자가 정지해 있으므로 상자에 작용하는 힘은 없다.",0,"상자에는 F₁, F₂가 작용하지만, 두 힘이 크기가 같고 방향이 반대이며 같은 직선 위에 있어 힘의 평형을 이루므로 정지해 있다."]]},
+ {id:"f13",topic:"힘의 표현과 평형",pts:5,kind:"pos",
+  stem:"그림 ①~⑤는 모눈 위에 놓인 물체에 두 힘이 작용하는 모습을 나타낸 것이다. 모눈 한 칸은 1 N의 힘을 나타낸다.",fig:xf13,
+  q:"물체에 작용하는 두 힘이 힘의 평형을 이루는 것은?",
+  keys:[["①~⑤","다섯 그림을 하나씩 평형 조건에 맞춰 봐."],["모눈 한 칸은 1 N","칸 수를 세어 두 힘의 크기를 비교해."],["힘의 평형","조건 세 가지 — 크기가 같다, 방향이 반대다, 같은 직선 위에 있다."]],
+  ans:3,why:"① 크기가 3 N, 2 N으로 다르다. ② 두 힘의 방향이 같다. ③ 크기는 같고 방향은 반대지만 같은 직선 위에 있지 않다. ④ 2 N, 2 N으로 크기가 같고 방향이 반대이며 같은 직선 위에 있다 — 힘의 평형. ⑤ 두 힘의 방향이 반대가 아니다.",
+  hint:"평형 조건 세 가지(크기·방향·같은 직선)를 모두 만족하는 그림은 하나뿐이야."},
+
+ /* ── 2. 중력 ── */
+ {id:"f21",topic:"중력",pts:3,kind:"bogi",set:"C",
+  stem:"표는 어떤 물체를 윗접시저울과 용수철저울로 지구와 달에서 각각 측정한 결과를 나타낸 것이다.",fig:xf21,
+  q:BQ+" (단, 달에서 중력의 크기는 지구에서의 1/6이다.)",
+  keys:[["윗접시저울","분동과 비교해 질량을 재는 도구 — 장소가 바뀌어도 값이 같아."],["용수철저울","무게(물체에 작용하는 중력의 크기)를 재는 도구야."],["지구에서의 1/6","달에서의 무게 = 지구에서의 무게 ÷ 6"],XK_ALL],
+  bogi:[["㉠은 3이다.",1,"윗접시저울은 질량을 잰다. 질량은 장소에 따라 변하지 않으므로 달에서도 3 kg이다."],
+        ["㉡은 176.4이다.",0,"달에서 무게는 지구의 1/6이므로 29.4 N ÷ 6 = 4.9 N이다. 6을 곱하면 안 된다."],
+        ["윗접시저울은 물체의 무게를 측정하는 도구이다.",0,"윗접시저울은 분동과 비교하여 질량을 측정한다. 무게는 용수철저울로 측정한다."]]},
+ {id:"f22",topic:"중력",pts:4,kind:"one",
+  stem:"그림은 지구 위 여러 곳에 놓인 질량이 같은 공 A~D를 나타낸 것이다.",fig:xf22,
+  q:"공 A~D에 작용하는 중력에 대한 설명으로 옳은 것은?",
+  keys:[["질량이 같은","질량이 같으면 지구에서 받는 중력의 크기도 같아."],["A~D","네 공을 선택지에서 하나씩 확인해."],XK_ONE],
+  opts:[["A에 작용하는 중력은 아래쪽이다.",1,"중력은 지구 중심 방향으로 작용한다. A는 지구의 위쪽에 있으므로 중력은 그림의 아래쪽(지구 중심 쪽)이다."],
+        ["D에 작용하는 중력의 크기가 가장 크다.",0,"질량이 같으므로 A~D에 작용하는 중력의 크기는 모두 같다."],
+        ["B와 D에 작용하는 중력의 방향은 같다.",0,"B는 왼쪽, D는 오른쪽으로 — 모두 지구 중심을 향하므로 서로 반대 방향이다."],
+        ["C에 작용하는 중력은 그림의 아래쪽 방향이다.",0,"C는 지구의 아래쪽에 있으므로, 지구 중심을 향하는 중력은 그림의 위쪽 방향이다."],
+        ["공을 달에 가져가면 공의 질량이 지구에서의 1/6이 된다.",0,"달에서 1/6로 줄어드는 것은 무게이다. 질량은 장소가 바뀌어도 변하지 않는다."]],
+  hint:"‘아래’는 언제나 지구 중심 쪽이야. 각 공에서 지구 중심을 향해 화살표를 그려 봐."},
+ {id:"f23",topic:"중력",pts:5,kind:"bogi",set:"C",
+  stem:"그래프는 지구와 달에서 물체의 질량에 따른 무게를 측정한 결과를 순서 없이 (가), (나)로 나타낸 것이다.",fig:xf23,q:BQ,
+  keys:[["순서 없이","(가), (나) 중 어느 것이 지구인지 그래프로 직접 정해야 해."],["질량에 따른 무게","가로축은 질량, 세로축은 무게야."],XK_ALL],
+  bogi:[["(나)는 달에서 측정한 것이다.",1,"같은 질량일 때 무게가 작은 (나)가 달이다. 6 kg일 때 (가)는 58.8 N, (나)는 9.8 N이다."],
+        ["질량이 3 kg인 물체의 무게는 (나)에서 4.9 N이다.",1,"(나)에서 6 kg의 무게가 9.8 N이므로, 3 kg이면 그 절반인 4.9 N이다."],
+        ["같은 물체의 무게는 (나)에서 측정할 때가 (가)에서의 6배이다.",0,"(나)(달)에서의 무게는 (가)(지구)에서의 1/6이다. 6배가 아니다."]]},
+
+ /* ── 3. 탄성력 ── */
+ {id:"f31",topic:"탄성력",pts:3,kind:"one",
+  stem:"그림 (가)는 벽에 고정한 용수철을 손으로 밀어 압축한 모습을, (나)는 같은 용수철을 손으로 당겨 늘인 모습을 나타낸 것이다.",fig:xf31,
+  q:"용수철의 탄성력에 대한 설명으로 옳은 것은?",
+  keys:[["밀어 압축한","줄어든 용수철은 원래 길이로 다시 늘어나려고 해."],["당겨 늘인","늘어난 용수철은 원래 길이로 다시 줄어들려고 해."],XK_ONE],
+  opts:[["(나)에서 탄성력은 오른쪽으로 작용한다.",0,"(나)에서 늘어난 용수철은 줄어들려고 하므로 탄성력은 손을 왼쪽(벽 쪽)으로 당긴다."],
+        ["(가)에서 탄성력은 오른쪽으로 작용한다.",1,"(가)에서 줄어든 용수철은 늘어나려고 하므로 탄성력은 손을 오른쪽으로 민다."],
+        ["(가)와 (나)에서 탄성력의 방향은 같다.",0,"(가)는 오른쪽, (나)는 왼쪽으로 — 서로 반대 방향이다."],
+        ["(나)에서 탄성력은 손을 미는 방향으로 작용한다.",0,"(나)에서 탄성력은 손을 미는 것이 아니라 왼쪽으로 당기는 방향으로 작용한다."],
+        ["탄성력은 손이 용수철에 작용한 힘과 같은 방향으로 작용한다.",0,"탄성력은 용수철을 변형시킨 힘과 반대 방향, 곧 원래 모양으로 되돌아가려는 방향으로 작용한다."]],
+  hint:"탄성력은 ‘원래 길이로 돌아가려는 방향’. 손의 힘과 반대야."},
+ {id:"f32",topic:"탄성력",pts:4,kind:"bogi",set:"A",
+  stem:"그림과 같이 용수철에 무게가 다른 추를 매달고, 추가 정지했을 때 용수철 전체의 길이를 측정한 결과를 표로 나타내었다.",fig:xf32,q:BQ,
+  keys:[["추가 정지했을 때","추가 정지하면 탄성력과 추의 무게가 평형 → 탄성력의 크기 = 추의 무게."],["용수철 전체의 길이","늘어난 길이가 아니야! 원래 길이를 빼야 늘어난 길이가 돼."],XK_ALL],
+  bogi:[["용수철의 원래 길이는 10 cm이다.",1,"추를 매달지 않았을 때(0 N) 용수철의 길이가 10 cm이다."],
+        ["무게가 2 N인 추를 매달면 용수철은 14 cm 늘어난다.",0,"14 cm는 전체 길이이다. 늘어난 길이는 14 cm − 10 cm = 4 cm이다."],
+        ["무게가 5 N인 추를 매달면 용수철 전체의 길이는 20 cm가 된다.",1,"1 N마다 2 cm씩 늘어나므로 5 N이면 10 cm 늘어난다. 전체 길이는 10 cm + 10 cm = 20 cm이다."]]},
+ {id:"f33",topic:"탄성력",pts:5,kind:"bogi",set:"C",
+  stem:"그래프는 용수철 A, B를 당기면서 용수철이 늘어난 길이에 따른 탄성력의 크기를 측정하여 나타낸 것이다.",fig:xf33,q:BQ,
+  keys:[["A, B","두 용수철을 같은 탄성력(가로선)이나 같은 길이(세로선)에서 비교해."],["늘어난 길이에 따른 탄성력","가로축은 늘어난 길이, 세로축은 탄성력이야."],XK_ALL],
+  bogi:[["A를 2 cm 늘이면 탄성력은 2 N이다.",0,"A는 8 cm일 때 4 N이므로 2 cm일 때 1 N이다."],
+        ["같은 크기의 힘으로 당기면 B가 A보다 많이 늘어난다.",1,"탄성력 2 N일 때 A는 4 cm, B는 8 cm 늘어난다. 같은 힘에 B가 2배 늘어난다."],
+        ["B에 무게가 3 N인 추를 매달아 정지시키면 B는 12 cm 늘어난다.",1,"B는 2 N에 8 cm, 곧 1 N에 4 cm씩 늘어난다. 추가 정지하면 탄성력 = 3 N이므로 3 × 4 cm = 12 cm이다."]]},
+
+ /* ── 4. 마찰력 ── */
+ {id:"f41",topic:"마찰력",pts:3,kind:"one",
+  stem:"그림은 수평면 위의 상자를 오른쪽으로 30 N의 힘으로 밀었지만, 상자가 움직이지 않고 정지해 있는 모습을 나타낸 것이다.",fig:xf41,
+  q:"상자에 작용하는 마찰력에 대한 설명으로 옳은 것은?",
+  keys:[["30 N의 힘","상자를 미는 힘의 크기야."],["정지해 있는","정지 → 미는 힘과 마찰력이 힘의 평형을 이뤄."],XK_ONE],
+  opts:[["마찰력의 크기는 0이다.",0,"상자를 밀었는데도 움직이지 않는 것은 마찰력이 미는 힘과 반대 방향으로 작용하기 때문이다."],
+        ["마찰력의 방향은 오른쪽이다.",0,"마찰력은 물체가 움직이려는 방향(오른쪽)과 반대인 왼쪽으로 작용한다."],
+        ["마찰력의 크기는 30 N이다.",1,"상자가 정지해 있으므로 미는 힘 30 N과 마찰력이 힘의 평형을 이룬다. 마찰력은 왼쪽으로 30 N이다."],
+        ["마찰력의 크기는 30 N보다 크다.",0,"마찰력이 30 N보다 크다면 상자는 왼쪽으로 움직여야 한다. 정지해 있으므로 두 힘의 크기는 같다."],
+        ["미는 힘과 마찰력은 같은 방향으로 작용한다.",0,"마찰력은 미는 힘과 반대 방향으로 작용한다."]],
+  hint:"정지해 있다 = 힘의 평형. 미는 힘과 마찰력의 크기·방향을 비교해 봐."},
+ {id:"f42",topic:"마찰력",pts:4,kind:"bogi",set:"D",
+  stem:"다음은 마찰력의 크기에 영향을 주는 요인을 알아보기 위해, 용수철저울로 나무 도막을 수평 방향으로 천천히 당기며 나무 도막이 움직이기 시작할 때의 눈금을 읽는 실험이다.",fig:xf42,q:BQ,
+  keys:[["움직이기 시작할 때","이때 용수철저울의 눈금이 나무 도막에 작용하는 마찰력의 크기야."],["영향을 주는 요인","(가)~(다)에서 무엇을 바꾸고 무엇을 같게 했는지 비교해 봐."],XK_ALL],
+  bogi:[["(가)에서 마찰력의 크기는 1.2 N이다.",0,"(가)의 눈금은 0.6 N이므로 마찰력은 0.6 N이다. 1.2 N은 (나)의 값이다."],
+        ["(가)와 (다)를 비교하면 무게와 마찰력의 관계를 알 수 있다.",0,"(가)와 (다)는 접촉면(유리판·나무판)과 무게가 모두 다르다. 두 조건이 함께 바뀌어 무게만의 영향을 알 수 없다."],
+        ["(나)와 (다)를 비교하면 무게가 클수록 마찰력이 크다는 것을 알 수 있다.",1,"(나)와 (다)는 접촉면(나무판)이 같고 무게만 다르다. 무게가 2배일 때 마찰력이 1.2 N → 2.4 N으로 커졌다."]]},
+ {id:"f43",topic:"마찰력",pts:5,kind:"pair",
+  stem:"다음은 생활 속에서 마찰력을 조절하는 예이다.",fig:xf43,
+  q:"(가)~(라)를 마찰력을 크게 하는 예와 작게 하는 예로 옳게 분류한 것은?",
+  keys:[["(가)~(라)","네 가지 예를 빠짐없이 분류해야 해."],["크게 하는 예와 작게 하는 예","미끄러지지 않게 하려면 크게, 잘 움직이게 하려면 작게."],["옳게 분류한","한 줄이 모두 맞아야 정답이야."]],
+  head:["마찰력을 크게 하는 예","마찰력을 작게 하는 예"],rows:[["(가), (나)","(다), (라)"],["(가), (다)","(나), (라)"],["(나), (라)","(가), (다)"],["(다), (라)","(가), (나)"],["(가), (나), (다)","(라)"]],ans:3,
+  why:"모래를 뿌린 길(다)과 미끄럼 방지 패드(라)는 미끄러지지 않도록 마찰력을 크게 한다. 서랍 레일의 바퀴(가)와 체인의 기름(나)은 잘 움직이도록 마찰력을 작게 한다.",
+  hint:"‘미끄러지면 위험한 곳’과 ‘부드럽게 움직여야 하는 곳’으로 나눠 봐."},
+
+ /* ── 5. 부력 ── */
+ {id:"f51",topic:"부력",pts:3,kind:"one",
+  q:"부력과 관련된 현상으로 옳은 것은?",
+  keys:[["부력과 관련된","물이나 공기가 물체를 위쪽으로 밀어 올리는 힘과 관련된 것을 찾아."],XK_ONE],
+  opts:[["배가 물 위에 뜬다.",1,"물이 배를 위로 밀어 올리는 부력 때문에 배가 물 위에 뜬다."],
+        ["사과가 땅으로 떨어진다.",0,"지구가 사과를 당기는 중력 때문이다."],
+        ["당긴 활시위가 화살을 민다.",0,"늘어난 활시위가 원래대로 돌아가려는 탄성력 때문이다."],
+        ["빙판길에서는 쉽게 미끄러진다.",0,"빙판은 매끄러워 마찰력이 작기 때문이다."],
+        ["트램펄린 위에서 뛰면 높이 튀어 오른다.",0,"눌린 트램펄린이 원래대로 돌아가려는 탄성력 때문이다."]],
+  hint:"부력은 물(액체)이나 공기(기체) 속에서 위쪽으로 작용해."},
+ {id:"f52",topic:"부력",pts:4,kind:"bogi",set:"D",
+  stem:"그림 (가)는 용수철저울에 추를 매단 모습을, (나)와 (다)는 추를 물에 각각 절반, 전부 잠기게 한 모습을 용수철저울의 눈금과 함께 나타낸 것이다.",fig:xf52,
+  q:BQ+" (단, 추는 바닥에 닿지 않는다.)",
+  keys:[["절반, 전부","물에 잠긴 부피가 (나)에서 (다)로 2배가 돼."],["용수철저울의 눈금","부력 = 공기 중의 눈금 − 물에 잠겼을 때의 눈금"],["바닥에 닿지 않는다","바닥이 떠받치는 힘이 없으니 눈금으로 부력을 바로 구할 수 있어."],XK_ALL],
+  bogi:[["(나)에서 부력의 크기는 6.5 N이다.",0,"6.5 N은 (나)의 눈금이다. 부력은 8.0 N − 6.5 N = 1.5 N이다."],
+        ["(나)에서 추에 작용하는 중력의 크기는 6.5 N이다.",0,"추에 작용하는 중력은 물에 잠겨도 변하지 않으므로 (가)와 같은 8.0 N이다. 눈금이 줄어든 것은 부력 때문이다."],
+        ["물에 잠긴 부피가 클수록 추에 작용하는 부력의 크기가 크다.",1,"부력은 (나)에서 1.5 N, (다)에서 3.0 N이다. 잠긴 부피가 2배가 되자 부력도 2배가 되었다."]]},
+ {id:"f53",topic:"부력",pts:5,kind:"one",
+  stem:"표는 무게가 같은 물체 A, B를 각각 용수철저울에 매달고, 공기 중에서와 물에 완전히 잠기게 했을 때 용수철저울의 눈금을 나타낸 것이다.",fig:xf53,
+  q:"이에 대한 설명으로 옳은 것은? (단, 물체는 바닥에 닿지 않는다.)",
+  keys:[["무게가 같은","공기 중 눈금이 5.0 N으로 같은지 표에서 확인해."],["완전히 잠기게","부력 = 공기 중의 눈금 − 물속의 눈금"],XK_ONE],
+  opts:[["A에 작용하는 부력은 3 N이다.",0,"3.0 N은 물속에서의 눈금이다. A의 부력은 5.0 N − 3.0 N = 2.0 N이다."],
+        ["부력의 크기는 A가 B보다 크다.",1,"A의 부력은 2.0 N, B의 부력은 5.0 N − 4.0 N = 1.0 N이다. A가 B보다 크다."],
+        ["물속에서 A에 작용하는 중력은 3 N이다.",0,"중력은 물속에서도 변하지 않아 5.0 N이다. 눈금이 작아진 것은 위쪽으로 작용하는 부력 때문이다."],
+        ["B에 작용하는 부력의 방향은 아래쪽이다.",0,"부력은 물이 물체를 위쪽으로 밀어 올리는 힘이다."],
+        ["물속에서 눈금이 작아지는 것은 물체의 질량이 줄어들기 때문이다.",0,"물에 넣어도 질량은 변하지 않는다. 부력이 위쪽으로 작용해 저울이 당겨야 할 힘이 줄어든 것이다."]],
+  hint:"표의 두 눈금의 차이가 부력이야. A, B 각각 빼 봐."},
+
+ /* ── 6. 알짜힘 ── */
+ {id:"f61",topic:"알짜힘",pts:3,kind:"one",
+  stem:"그림은 수평면 위에 정지해 있던 수레를 세 학생 A, B, C가 줄로 당기는 모습을 나타낸 것이다. A, B는 왼쪽으로, C는 오른쪽으로 당긴다.",fig:xf61,
+  q:"이에 대한 설명으로 옳은 것은? (단, 마찰은 무시한다.)",
+  keys:[["정지해 있던","처음 운동 상태는 정지 — 알짜힘의 방향으로 움직이기 시작해."],["A, B는 왼쪽으로","같은 방향의 두 힘은 더해."],["마찰은 무시한다","수레에 작용하는 수평 방향의 힘은 세 학생의 힘뿐이야."],XK_ONE],
+  opts:[["수레는 계속 정지해 있다.",0,"알짜힘이 0이 아니므로 수레는 움직이기 시작한다."],
+        ["알짜힘의 크기는 90 N이다.",0,"방향이 반대인 힘은 빼야 한다. (30 N + 20 N) − 40 N = 10 N이다."],
+        ["알짜힘의 방향은 오른쪽이다.",0,"왼쪽 50 N이 오른쪽 40 N보다 크므로 알짜힘은 왼쪽이다."],
+        ["알짜힘은 왼쪽으로 10 N이다.",1,"왼쪽: 30 N + 20 N = 50 N, 오른쪽: 40 N. 알짜힘 = 50 N − 40 N = 10 N, 방향은 왼쪽이다."],
+        ["C가 60 N으로 당기면 수레에 작용하는 알짜힘은 0이 된다.",0,"C가 60 N이면 60 N − 50 N = 10 N이 오른쪽으로 작용한다. 알짜힘이 0이 되려면 C가 50 N으로 당겨야 한다."]],
+  hint:"같은 방향 → 더하기, 반대 방향 → 큰 힘에서 작은 힘 빼기. 방향은 큰 힘 쪽."},
+ {id:"f62",topic:"알짜힘",pts:4,kind:"bogi",set:"A",
+  stem:"그림 (가)~(다)는 마찰이 없는 수평면에 놓인 물체에 두 힘이 같은 직선 위에서 작용하는 모습을 나타낸 것이다. 물체는 처음에 정지해 있었다.",fig:xf62,q:BQ,
+  keys:[["마찰이 없는","물체에 작용하는 수평 방향의 힘은 그림의 두 힘뿐이야."],["처음에 정지해 있었다","알짜힘이 0이 아니면 알짜힘 방향으로 움직이기 시작해."],XK_ALL],
+  bogi:[["(가)에서 알짜힘은 8 N이다.",0,"(가)의 두 힘은 방향이 반대이므로 6 N − 2 N = 4 N이다."],
+        ["(다)에서 물체는 왼쪽으로 움직이기 시작한다.",1,"(다)에서 알짜힘은 8 N − 1 N = 7 N, 방향은 왼쪽이다. 정지해 있던 물체는 왼쪽으로 움직이기 시작한다."],
+        ["알짜힘의 크기는 (가)에서가 (나)에서보다 크다.",0,"(가)는 4 N, (나)는 같은 방향이므로 3 N + 3 N = 6 N이다. (나)가 더 크다."]]},
+ {id:"f63",topic:"알짜힘",pts:5,kind:"bogi",set:"A",
+  stem:"다음은 여러 가지 물체의 모습이다.",
+  q:"물체에 작용하는 알짜힘이 0인 것만을 <보기>에서 있는 대로 고른 것은?",
+  keys:[["알짜힘이 0인","알짜힘이 0이면 운동 상태가 변하지 않아 — 정지해 있거나, 일정한 속력으로 곧게 움직여."],XK_ALL],
+  bogi:[["책상 위에 정지해 있는 필통",1,"정지 상태가 그대로 유지된다 — 알짜힘이 0이다."],
+        ["일정한 속력으로 곧게 움직이는 무빙워크 위의 상자",1,"속력과 운동 방향이 모두 변하지 않는다 — 알짜힘이 0이다."],
+        ["양쪽에서 같은 크기의 힘으로 당겨 정지해 있는 줄다리기 줄",1,"두 힘이 크기가 같고 방향이 반대라 힘의 평형을 이룬다 — 알짜힘이 0이다."]]},
+
+ /* ── 7. 운동 상태 변화 ── */
+ {id:"f71",topic:"운동 상태 변화",pts:3,kind:"one",
+  q:"운동 상태가 변하지 않는 것은?",
+  keys:[["운동 상태가 변하지 않는","속력과 운동 방향이 모두 그대로여야 해. 둘 중 하나만 변해도 운동 상태가 변한 거야."]],
+  opts:[["떨어지는 사과",0,"떨어지면서 점점 빨라진다 — 속력이 변한다."],
+        ["커브 길을 도는 버스",0,"운동 방향이 변한다."],
+        ["브레이크를 밟은 자동차",0,"점점 느려진다 — 속력이 변한다."],
+        ["일정한 속력으로 도는 선풍기 날개",0,"속력은 일정하지만 운동 방향이 계속 변한다."],
+        ["일정한 속력으로 곧게 움직이는 무빙워크",1,"속력과 운동 방향이 모두 변하지 않는다."]],
+  hint:"‘일정한 속력’이어도 도는 운동은 방향이 바뀌어."},
+ {id:"f72",topic:"운동 상태 변화",pts:4,kind:"pair",
+  stem:"다음은 여러 가지 놀이 기구의 운동이다.",fig:xf72,
+  q:"(가)~(다)를 운동 상태의 변화에 따라 옳게 분류한 것은?",
+  keys:[["(가)~(다)","세 운동을 한 칸씩 모두 분류해야 해."],["운동 상태의 변화","속력이 변하는지, 운동 방향이 변하는지 따로따로 확인해."]],
+  head:["속력만 변하는 운동","운동 방향만 변하는 운동","속력과 운동 방향이 모두 변하는 운동"],rows:[["(나)","(가)","(다)"],["(나)","(다)","(가)"],["(다)","(가)","(나)"],["(다)","(나)","(가)"],["(가)","(나)","(다)"]],ans:4,
+  why:"(가) 곧게 떨어지며 점점 빨라진다 — 속력만 변한다. (나) 일정한 속력으로 돈다 — 운동 방향만 변한다. (다) 그네는 흔들리며 빨라졌다 느려졌다 하고 방향도 바뀐다 — 속력과 운동 방향이 모두 변한다.",
+  hint:"‘곧게’ → 방향은 그대로, ‘일정한 속력’ → 속력은 그대로."},
+ {id:"f73",topic:"운동 상태 변화",pts:5,kind:"bogi",set:"A",
+  stem:"다음은 축구 경기에서 공에 힘이 작용하는 장면이다.",fig:xf73,q:BQ,
+  keys:[["공에 힘이 작용하는","힘(알짜힘)이 작용하면 운동 상태 — 속력이나 운동 방향 — 가 변해."],XK_ALL],
+  bogi:[["(가)에서 공의 속력이 변한다.",1,"정지해 있던 공이 움직이기 시작했으므로 속력이 변했다."],
+        ["(나)에서 공에 작용하는 알짜힘은 0이다.",0,"굴러오던 공이 멈추었으므로 운동 상태(속력)가 변했다. 알짜힘이 0이 아니다."],
+        ["(다)에서 공의 운동 방향이 바뀐 것은 공에 힘이 작용했기 때문이다.",1,"머리가 공에 힘을 작용하여 운동 방향이 바뀌었다."]]}];
+XQ.forEach(function(q){if(q.kind==="bogi"){var t=XL.filter(function(l,i){return q.bogi[i][1];});q.ans=XSET[q.set].findIndex(function(s){return s.join()===t.join();});}
+ else if(q.kind==="one")q.ans=q.opts.findIndex(function(o){return o[1];});});
+var XTOPICS=["힘의 표현과 평형","중력","탄성력","마찰력","부력","알짜힘","운동 상태 변화"];
+var XTOTAL=XQ.reduce(function(a,q){return a+q.pts;},0);
+
+/* ── 논술형 (실제 시험 논술(기체 실험·북두칠성)과 수행평가(장치 설계·주장하는 글)와 겹치지 않게: 자료 해석 · 힘의 평형 · 알짜힘 계산) ── */
+var XN=[
+ {id:"n1",topic:"자료 해석 · 탄성력과 중력",pts:5,
+  stem:"그래프는 지구에서 어떤 용수철을 당기면서 늘어난 길이에 따른 탄성력의 크기를 측정한 것이다. 이 용수철에 물체 X를 매달았더니 용수철이 9 cm 늘어난 채로 정지하였다.",
+  fig:xfn1,
+  subs:[{q:"물체 X의 무게를 풀이 과정과 함께 구하시오.",pts:2,type:"text",ph:"그래프에서 1 N에 ○ cm 늘어나므로 … 물체가 정지해 있으므로 …",
+         cond:["물체 X의 무게와 탄성력이 어떤 관계인지 포함할 것","답에 단위를 쓸 것"],
+         spec:{min:25,groups:[{name:"답 4.5 N",words:["4.5 N","4.5N","4.5뉴턴"]},{name:"탄성력과 무게가 같음 (평형)",words:["평형","같다","같으므로","같기","같아"]}]}},
+        {q:"물체 X를 달에 가져가 같은 용수철에 매달 때 용수철이 늘어난 길이를 구하고, 지구에서와 다른 까닭을 서술하시오. (단, 달에서 중력의 크기는 지구에서의 1/6이다.)",pts:3,type:"text",ph:"달에서 X의 무게는 … 이므로 늘어난 길이는 … 까닭은 …",
+         cond:["‘중력’이라는 말을 포함할 것","늘어난 길이에 단위를 쓸 것"],
+         spec:{min:35,groups:[{name:"달에서의 무게 0.75 N",words:["0.75 N","0.75N","0.75"]},{name:"늘어난 길이 1.5 cm",words:["1.5 cm","1.5cm","1.5 센티"]},{name:"‘중력’",words:["중력"]}]}}],
+  keys:[["늘어난 길이에 따른 탄성력","가로축은 늘어난 길이, 세로축은 탄성력 — 1 N에 몇 cm인지 먼저 읽어."],["9 cm","그래프 위에서 읽어야 할 값이야."],["정지하였다","정지 → 탄성력과 무게(중력)가 힘의 평형을 이뤄."],["풀이 과정","식과 답을 함께 써야 점수를 받아."],["단위","N, cm를 빼먹지 않기."],["지구에서의 1/6","달에서의 무게 = 지구에서의 무게 ÷ 6"],["‘중력’","조건: 이 말이 꼭 들어가야 해."]],
+  model:["그래프에서 용수철은 1 N에 2 cm씩 늘어난다. 물체 X가 정지해 있으므로 탄성력과 X의 무게가 힘의 평형을 이룬다. 9 cm ÷ 2 cm = 4.5이므로 탄성력은 4.5 N이고, X의 무게도 4.5 N이다.",
+         "달에서 X의 무게는 4.5 N ÷ 6 = 0.75 N이므로 늘어난 길이는 0.75 × 2 cm = 1.5 cm이다. 달에서 물체에 작용하는 중력의 크기가 지구의 1/6이므로, 용수철을 당기는 무게가 작아져 덜 늘어난다."],
+  rubric:[["(1) 그래프에서 1 N에 2 cm 늘어남을 읽고 식을 세움",1],["(1) 탄성력 = 무게(평형)로 무게 4.5 N을 구함",1],["(2) 달에서의 무게 0.75 N을 구함",1],["(2) 늘어난 길이 1.5 cm를 단위와 함께 씀",1],["(2) 달에서 중력이 지구의 1/6이라 무게가 작아짐을 까닭으로 씀",1]],
+  ai:"[논술 연습 1 · 용수철 그래프로 무게 구하기] 그래프: 1 N에 2 cm (12 cm → 6 N). (1) 9 cm → 탄성력 4.5 N, 물체가 정지 → 탄성력과 무게가 평형 → X의 무게 4.5 N (2) 달: 4.5 ÷ 6 = 0.75 N → 늘어난 길이 0.75 × 2 = 1.5 cm, 까닭: 달에서 중력이 지구의 1/6이라 무게가 작아짐(질량은 같음). 상=모든 요소+단위 / 중=계산 하나가 틀리거나 평형·중력 설명이 빠짐 / 하=질량이 줄어든다고 쓰거나 9 cm를 그대로 씀."},
+ {id:"n2",topic:"힘의 평형",pts:5,
+  stem:"그림은 책상 위에 정지해 있는 화분에 작용하는 중력을 모눈 위에 화살표로 나타낸 것이다. 모눈 한 칸은 2 N의 힘을 나타낸다.",
+  fig:xfn2,
+  subs:[{q:"책상이 화분을 떠받치는 힘의 크기와 방향을 각각 고르시오.",pts:2,type:"pick",picks:[["크기",["2 N","3 N","4 N","6 N","8 N"],"6 N"],["방향",["위쪽","아래쪽","왼쪽","오른쪽"],"위쪽"]]},
+        {q:"화분이 정지해 있는 까닭을 화분에 작용하는 두 힘을 이용하여 서술하시오.",pts:3,type:"text",ph:"화분에는 중력과 떠받치는 힘이 작용하는데, 두 힘은 …",
+         cond:["두 힘의 크기, 방향, 작용하는 직선에 대해 모두 쓸 것","‘힘의 평형’이라는 말을 포함할 것"],
+         spec:{min:40,groups:[{name:"크기가 같다",words:["크기가 같","크기는 같","6 N으로 같","같은 크기"]},{name:"방향이 반대",words:["반대"]},{name:"같은 직선 위",words:["같은 직선","한 직선","일직선","같은 작용선"]},{name:"‘힘의 평형’",words:["힘의 평형","평형"]}]}}],
+  keys:[["정지해 있는","정지 → 화분에 작용하는 힘들이 평형을 이뤄."],["모눈 한 칸은 2 N","중력 화살표의 칸 수 × 2 N"],["크기와 방향","두 가지를 모두 골라야 해."],["두 힘","중력과 책상이 떠받치는 힘."],["크기, 방향, 작용하는 직선","조건: 평형 조건 세 가지를 모두 써야 해."],["‘힘의 평형’","조건: 이 말이 꼭 들어가야 해."]],
+  model:["크기: 6 N, 방향: 위쪽","화분에는 아래쪽으로 중력 6 N이, 위쪽으로 책상이 떠받치는 힘 6 N이 작용한다. 두 힘은 크기가 같고 방향이 반대이며 같은 직선 위에서 작용하므로 힘의 평형을 이룬다. 그래서 알짜힘이 0이 되어 화분은 정지해 있다."],
+  rubric:[["(1) 떠받치는 힘의 크기 6 N",1],["(1) 떠받치는 힘의 방향 위쪽",1],["(2) 두 힘의 크기가 같다(6 N)",1],["(2) 두 힘의 방향이 반대이다",1],["(2) 같은 직선 위에서 작용하여 힘의 평형을 이룬다(알짜힘 0)",1]],
+  ai:"[논술 연습 2 · 책상 위 화분의 힘의 평형] 모눈 1칸 2 N, 중력 3칸 = 6 N 아래쪽. (1) 떠받치는 힘 6 N, 위쪽 (2) 정답 요소: 중력과 떠받치는 힘이 크기가 같고(6 N), 방향이 반대이며, 같은 직선 위에서 작용 → 힘의 평형(알짜힘 0) → 정지. ‘힘의 평형’ 포함. 상=세 조건+평형 / 중=조건 하나 빠짐 / 하=힘이 작용하지 않아서 정지한다고 쓰거나 떠받치는 힘을 빠뜨림."},
+ {id:"n3",topic:"알짜힘 계산",pts:5,
+  stem:"그림은 줄다리기에서 청팀과 백팀이 줄을 당기는 모습을, 표는 각 팀 학생이 줄을 당기는 힘의 크기를 나타낸 것이다. 줄은 처음에 정지해 있었다.",
+  fig:xfn3,
+  subs:[{q:"줄에 작용하는 알짜힘의 크기와 방향을 풀이 과정과 함께 구하시오.",pts:3,type:"text",ph:"청팀이 당기는 힘의 합은 … 백팀은 … 이므로 알짜힘은 …",
+         cond:["각 팀이 당기는 힘의 합을 먼저 구할 것","답에 단위와 방향을 쓸 것"],
+         spec:{min:30,groups:[{name:"청팀 합 400 N",words:["400"]},{name:"백팀 합 420 N",words:["420"]},{name:"알짜힘 20 N",words:["20 N","20N"]},{name:"방향 오른쪽(백팀 쪽)",words:["오른쪽","백팀 쪽","백팀쪽","백팀 방향"]}]}},
+        {q:"줄이 계속 정지해 있으려면 청팀이 당기는 힘의 합이 몇 N이 되어야 하는지 쓰고, 그 까닭을 서술하시오.",pts:2,type:"text",ph:"청팀이 당기는 힘의 합이 ○○ N이 되면 …",
+         cond:["‘알짜힘’이라는 말을 포함할 것"],
+         spec:{min:25,groups:[{name:"420 N",words:["420"]},{name:"‘알짜힘’이 0",words:["알짜힘이 0","알짜힘은 0","알짜힘 0","알짜힘이 영"]}]}}],
+  keys:[["처음에 정지해 있었다","알짜힘이 0이 아니면 알짜힘 방향으로 움직이기 시작해."],["각 팀 학생","한 팀 안의 힘은 방향이 같으니 더해."],["풀이 과정","식과 답을 함께 써야 해."],["힘의 합을 먼저","조건: 팀별 합 → 알짜힘 순서로."],["단위와 방향","조건: 20 N처럼 단위, 오른쪽처럼 방향."],["계속 정지해 있으려면","알짜힘이 0이어야 운동 상태가 변하지 않아."],["‘알짜힘’","조건: 이 말이 꼭 들어가야 해."]],
+  model:["청팀: 150 N + 130 N + 120 N = 400 N(왼쪽), 백팀: 140 N + 160 N + 120 N = 420 N(오른쪽). 두 힘은 방향이 반대이므로 알짜힘은 420 N − 400 N = 20 N이고, 방향은 백팀 쪽인 오른쪽이다.",
+         "420 N. 청팀이 당기는 힘의 합이 백팀과 같은 420 N이 되면 두 힘의 크기가 같고 방향이 반대가 되어 알짜힘이 0이 된다. 알짜힘이 0이면 운동 상태가 변하지 않으므로 줄은 계속 정지해 있다."],
+  rubric:[["(1) 청팀 400 N, 백팀 420 N을 구함",1],["(1) 반대 방향이므로 빼서 알짜힘 20 N을 구함",1],["(1) 방향 오른쪽(백팀 쪽)과 단위를 씀",1],["(2) 420 N을 씀",1],["(2) 알짜힘이 0이 되어 운동 상태가 변하지 않음(정지 유지)을 씀",1]],
+  ai:"[논술 연습 3 · 줄다리기 알짜힘 계산] 청팀 150+130+120 = 400 N(왼쪽), 백팀 140+160+120 = 420 N(오른쪽) → 알짜힘 20 N 오른쪽. (2) 청팀 합 420 N → 알짜힘 0 → 운동 상태 변하지 않음 → 정지 유지. 상=계산+방향+단위+알짜힘 0 설명 / 중=계산은 맞으나 방향·단위 또는 까닭이 빠짐 / 하=모든 힘을 더해 820 N이라고 쓰거나 방향을 반대로 씀."}];
+
+/* ── 저장 · 점수 · 서버 기록 (힘 탐정 사무소에 맞춤) ──
+   · 학생: 이 기기(localStorage 'fd_exam_반-번호')에 저장 + 서버 examSave(스냅숏·풀이 기록, 새 탭 '시험연습')
+   · 소장님(교사)·참관: 시범용 — 모든 모드가 열리고, 아무것도 저장되지 않음
+   · 연습 점수는 이 연습실 안에서만 셉니다 (인정 점수·계급·도장은 건드리지 않음) */
+let XS={exam:{},essay:{},xfull:{},pts:0};
+let XMARK={},XCUT={},XFOUND={},XMISS={},XMODE=null,XCUR=0,XPAPER=null,XRE={};   /* 화면 상태 — 저장 안 함 */
+let XNCUR=0,XND={},XNRE={},XNCK={};
+const XN_PTS=3;
+const XLINKS=/(때문|따라서|그러므로|왜냐하면|그래서|이므로|으므로)/;
+function xDemo(){return !!(TEACHER||GUEST||!me||!me.cls);}
+function xKey(){return 'fd_exam_'+(me&&me.cls?me.cls+'-'+me.num:'guest');}
+function xFresh(){return {exam:{},essay:{},xfull:{},pts:0};}
+function xLoadState(){
+ if(xDemo()){XS=xFresh();return;}
+ try{XS=Object.assign(xFresh(),JSON.parse(localStorage.getItem(xKey())||'{}')||{});}catch(e){XS=xFresh();}
+ /* 이 기기에 기록이 없으면 서버에 남은 기록을 불러옴 (다른 기기에서 풀던 학생) */
+ if(!Object.keys(XS.exam).length&&!Object.keys(XS.essay).length&&!XS._srv){
+  XS._srv=1;
+  call({action:'examGet',cls:me.cls,num:me.num},function(r){
+   if(!r||!r.json)return;try{const d=JSON.parse(r.json);if(d&&d.exam&&!Object.keys(XS.exam).length){XS=Object.assign(xFresh(),d);try{localStorage.setItem(xKey(),JSON.stringify(XS));}catch(e){}if($('exm').classList.contains('on'))renderExamPrac();}}catch(e){}},function(){});}}
+let XSNAP=null;
+function xSave(){
+ if(xDemo())return;
+ try{localStorage.setItem(xKey(),JSON.stringify(XS));}catch(e){}
+ clearTimeout(XSNAP);XSNAP=setTimeout(xSnap,1500);}
+function xSnap(){if(xDemo())return;
+ post({action:'examSave',kind:'snap',cls:me.cls,num:me.num,name:me.name||'',det:me.det||'',pts:XS.pts||0,json:JSON.stringify({exam:XS.exam,essay:XS.essay,xfull:XS.xfull,pts:XS.pts||0})},function(){},function(){});}
+function xLog(item,text,result){if(xDemo())return;
+ post({action:'examSave',kind:'log',cls:me.cls,num:me.num,name:me.name||'',det:me.det||'',item:item,text:text,result:result},function(){},function(){});}
+function xAdd(p){XS.pts=(XS.pts||0)+p;xSave();xHead();}
+function xToast(t){const o=document.querySelector('#exm .xtoast');if(o)o.remove();const d=document.createElement('div');d.className='xtoast';d.textContent=t;$('exm').appendChild(d);setTimeout(()=>d.remove(),2600);}
+function xBody(){return $('exmBd');}
+function xTopScroll(){xBody().scrollTop=0;}
+function xHead(){$('exmPg').textContent=xDemo()?(GUEST?'참관 둘러보기 · 저장 안 됨':'소장님 시범 · 저장 안 됨'):'연습 점수 '+(XS.pts||0)+'점';}
+function exmOpen(){xLoadState();XMODE=null;XPAPER=null;XMARK={};XCUT={};XRE={};XNRE={};XND={};XNCK={};
+ $('exm').classList.add('on');document.body.style.overflow='hidden';xHead();renderExamPrac();xTopScroll();}
+function exmClose(){$('exm').classList.remove('on');document.body.style.overflow='';clearInterval(XCLK);}
+function xCheckWrite(text,spec){
+ const t=(text||"").trim(),msgs=[];let got=0,need=0;
+ need++;if(t.length>=spec.min){got++;msgs.push({y:1,m:`길이 충분 (${t.length}자)`});}else msgs.push({y:0,m:`조금 더 자세히! 최소 ${spec.min}자 (지금 ${t.length}자)`});
+ (spec.groups||[]).forEach(g=>{need++;const hit=g.words.some(w=>t.replace(/\s+/g,' ').includes(w));
+  if(hit){got++;msgs.push({y:1,m:`들어 있음: ${g.name}`});}else msgs.push({y:0,m:`이 내용이 보이지 않아요 → ${g.name}`});});
+ if(spec.link!==false){need++;if(XLINKS.test(t)){got++;msgs.push({y:1,m:"까닭·결론 연결어 사용 (때문에, 따라서, 이므로 등)"});}else msgs.push({y:0,m:"‘~이므로’, ‘~ 때문에’, ‘따라서’로 근거와 결론을 이어 보세요"});}
+ return {pass:got>=need,got,need,msgs};}
+function xCoach(item,rubric,text,outEl){
+ if(!text.trim()){outEl.innerHTML='<div class="xfb no">먼저 답을 써 주세요!</div>';return;}
+ if(GUEST){outEl.innerHTML='<div class="xfb no">참관 모드에서는 AI 코치를 쓸 수 없어요.</div>';return;}
+ outEl.innerHTML='<div class="xfb no">🔎 AI 코치가 읽는 중… (10초쯤 걸려요)</div>';
+ post({action:'examCoach',cls:me?me.cls:'',num:me?me.num:'',name:me?(me.name||''):'',nolog:TEACHER?'1':'',item,rubric,text},function(res){const fb=res.fb||{};
+  outEl.innerHTML=`<div class="xfb ok"><b>🔎 AI 코치 (예상 수준: ${esc(fb.level||"-")})</b><ul class="xck">${(fb.good||[]).map(g=>`<li class="y">${esc(g)}</li>`).join("")}${(fb.improve||[]).map(g=>`<li class="n">${esc(g)}</li>`).join("")}</ul>${fb.next?`<div class="small">✍️ 이렇게 이어 써 보면? “${esc(fb.next)}”</div>`:""}</div>`;},
+  function(err){outEl.innerHTML='<div class="xfb no">'+(/알 수 없는 요청/.test(String(err))?'AI 코치는 소장님이 서버를 새로 배포하면 열려요.':'AI 코치 연결에 실패했어요 ('+esc(err)+').')+' 자동 점검과 채점 기준표로도 충분히 연습할 수 있어요!</div>';});}
+
+/* ── 공통 ── */
+function xGrpRange(q){if(!q.grp)return "";const ids=XQ.map((z,i)=>z.grp===q.grp?i+1:0).filter(Boolean);return `[${ids[0]}~${ids[ids.length-1]}]`;}
+function xDone(){return XQ.filter(q=>XS.exam[q.id]&&XS.exam[q.id].ok).length;}
+function xAllDone(){return xDone()>=XQ.length;}
+function xOptLabel(q,i){return q.kind==="bogi"?XSET[q.set][i].join(", "):q.kind==="one"?q.opts[i][0]:q.kind==="pos"?"그림":q.rows[i].join(" / ");}
+function xItemById(id){return XQ.find(z=>z.id===id)||XN.find(z=>z.id===id);}
+function xKeysDone(q){if(q.subs)return xnKeysDone(q);const sv=XS.exam[q.id];return (!XRE[q.id]&&sv&&(sv.k||sv.ok))||(XFOUND[q.id]&&XFOUND[q.id].size>=q.keys.length);}
+
+/* 문장을 눌러 볼 수 있는 어절로 나누고, 조건 어구는 한 덩어리로 */
+function xTapHTML(txt,q,live){
+ const keys=q.keys.map((k,i)=>({s:k[0],i})),fd=XFOUND[q.id]||new Set(),done=xKeysDone(q);let out="",pos=0;const used=new Set();
+ while(pos<txt.length){let best=null;keys.forEach(k=>{if(used.has(k.i))return;const j=txt.indexOf(k.s,pos);if(j>=0&&(!best||j<best.j))best={j,k};});
+  let end=best?best.j:txt.length;
+  if(best){let a=best.j,b=best.j+best.k.s.length;while(a>pos&&!/\s/.test(txt[a-1]))a--;while(b<txt.length&&!/\s/.test(txt[b]))b++;end=a;best.a=a;best.b=b;}
+  out+=txt.slice(pos,end).split(/(\s+)/).map(w=>!w?"":/^\s+$/.test(w)?w:(live?`<span class="xw" data-q="${q.id}">${esc(w)}</span>`:esc(w))).join("");
+  if(!best)break; used.add(best.k.i);const on=done||fd.has(best.k.i),seg=esc(txt.slice(best.a,best.b));
+  out+=live?`<span class="xw xk ${on?'on':''}" data-q="${q.id}" data-k="${best.k.i}">${seg}</span>`:(on?`<mark class="xhl">${seg}</mark>`:seg);
+  pos=best.b;}
+ return out;}
+function xTextBlock(q,n,mode){
+ const live=mode==="step"&&!xKeysDone(q);const T=s=>mode==="step"?xTapHTML(s,q,live):esc(s);
+ let h="";
+ if(q.grp&&mode==="step")h+=`<p class="xgrp"><b>${xGrpRange(q)}</b> ${T(XG[q.grp].stem)}</p><div class="xfig xwide">${XG[q.grp].fig()}</div>`;
+ h+=`<p class="xstem"><b class="qn">${n}.</b>${q.stem?T(q.stem):T(q.q)+` <span class="xp">[${q.pts}점]</span>`}</p>`;
+ if(q.fig)h+=`<div class="xfig xwide">${q.fig()}</div>`;
+ if(q.stem)h+=`<p class="xq2">${T(q.q)} <span class="xp">[${q.pts}점]</span></p>`;
+ return h;}
+
+/* 문항 몸통 — mode: step(한 문제씩) · paper(실전 풀이) · review(실전 채점 결과) */
+function xItemHTML(q,n,mode){
+ const sv=XS.exam[q.id]||{},re=mode==="step"&&XRE[q.id],done=mode==="step"&&sv.ok&&!re,rev=mode==="review",m=XMARK[q.id]||{},cut=XCUT[q.id]||{};
+ const pick=mode==="paper"||rev?(XPAPER&&XPAPER.a[q.id]):undefined,showWhy=done||rev;
+ let h=`<div class="xq ${done?'done':''}" id="xq_${q.id}"><div class="xtop"><span class="xtopic">${q.topic}</span>`;
+ if(mode==="step")h+=re?`<span class="xtry">🔁 다시 풀기 중 (점수 없음)</span>`:done?`<span class="xstamp">정답! +${sv.p}</span>`:(sv.t?`<span class="xtry">${sv.t}번 시도</span>`:"");
+ if(rev)h+=pick===q.ans?`<span class="xres o">○ ${q.pts}점</span>`:`<span class="xres x">✕ 0점</span>`;
+ h+=`</div>`+xTextBlock(q,n,mode);
+ if(mode==="step"&&!xKeysDone(q)){const k=XFOUND[q.id]?XFOUND[q.id].size:0;
+  h+=`<div class="xstage s1"><b>🔎 1단계 — 조건 찾기</b> <span class="small">답을 정하는 데 꼭 필요한 말을 위 문제에서 찾아 눌러 봐 (<b>${k}/${q.keys.length}</b>)</span>
+   ${(XMISS[q.id]||0)>=3?`<button class="xshow" data-q="${q.id}">남은 조건 보여 줘</button>`:""}<div id="xm_${q.id}" class="small"></div>${xKeyNotes(q)}</div><div id="xf_${q.id}"></div></div>`;return h;}
+ if(mode==="step")h+=`<details class="xknotes"><summary>🔎 찾은 조건 ${q.keys.length}개 다시 보기</summary>${xKeyNotes(q,true)}</details>`;
+ const judge=mode==="step"&&!done&&q.kind!=="bogi";
+ const lockOpt=mode==="step"&&!done&&(q.kind==="bogi"?XL.some(l=>!m[l]):[0,1,2,3,4].some(i=>!m[i]));
+ const OX=(i)=>`<span class="xox"><button data-q="${q.id}" data-l="${i}" data-m="o" class="o ${m[i]==='o'?'on':''}" aria-label="${XNUM[i]} 맞음">○</button><button data-q="${q.id}" data-l="${i}" data-m="x" class="x ${m[i]==='x'?'on':''}" aria-label="${XNUM[i]} 틀림">✕</button></span>`;
+ const STEP3=lockOpt?'<div class="xstage"><b>🎯 3단계 — 답 고르기</b> <span class="small">①~⑤를 모두 ○/✕로 판단하면 열려요</span></div>':(judge?'<div class="xstage"><b>🎯 3단계 — ○로 판단한 것을 답으로 고르기</b></div>':'');
+ if(q.kind==="bogi"){
+  if(mode==="step"&&!done)h+=`<div class="xstage"><b>✏️ 2단계 — ㄱ, ㄴ, ㄷ을 하나씩 읽고 ○/✕ 판단</b></div>`;
+  h+=`<div class="xbogi"><span class="lb">보 기</span>${q.bogi.map((b,i)=>{const l=XL[i];
+   return `<div class="xbl"><span class="t"><b>${l}.</b> ${esc(b[0])}</span>${showWhy?`<span class="xjudge ${b[1]?'o':'x'}">${b[1]?'○':'✕'}</span>`:`<span class="xox"><button data-q="${q.id}" data-l="${l}" data-m="o" class="o ${m[l]==='o'?'on':''}" aria-label="${l} 옳음">○</button><button data-q="${q.id}" data-l="${l}" data-m="x" class="x ${m[l]==='x'?'on':''}" aria-label="${l} 틀림">✕</button></span>`}</div>
+    ${showWhy?`<div class="xwhy">${esc(b[2])}</div>`:""}`;}).join("")}</div>`;
+  if(mode==="step"&&!done)h+=`<div class="xstage"><b>🎯 3단계 — 답 고르기</b> ${lockOpt?'<span class="small">ㄱ, ㄴ, ㄷ을 모두 ○/✕로 판단하면 열려요</span>':''}</div>`;
+  h+=`<div class="xopts">${XSET[q.set].map((s,i)=>xOptBtn(q,i,`${XNUM[i]} ${s.join(", ")}`,mode,done,pick,lockOpt)).join("")}</div>`;
+ } else if(q.kind==="one"){
+  if(judge)h+=`<div class="xstage"><b>✏️ 2단계 — ①~⑤를 끝까지 하나씩 읽고, 옳으면 ○ 틀리면 ✕</b> <span class="small">답을 찾은 것 같아도 나머지 선택지까지 모두 판단해요</span></div>`+STEP3;
+  h+=`<div class="xopts col">${q.opts.map((o,i)=>`<div class="xorow">${xOptBtn(q,i,`${XNUM[i]} ${esc(o[0])}`,mode,done,pick,lockOpt,cut[i])}${showWhy?"":judge?OX(i):`<button class="xstrike ${cut[i]?'on':''}" data-q="${q.id}" data-s="${i}" aria-label="${XNUM[i]} 지우기">✕</button>`}</div>${showWhy?`<div class="xwhy">${o[1]?'○':'✕'} ${esc(o[2])}</div>`:""}`).join("")}</div>`;
+ } else if(q.kind==="pos"){
+  if(judge){h+=`<div class="xstage"><b>✏️ 2단계 — 그림 ①~⑤를 하나씩 따져 보고, 맞으면 ○ 아니면 ✕</b></div>`+STEP3;
+   h+=`<div class="xopts col">${[0,1,2,3,4].map(i=>`<div class="xorow">${xOptBtn(q,i,`${XNUM[i]} 그림`,mode,done,pick,lockOpt)}${OX(i)}</div>`).join("")}</div>`;}
+  else h+=`<div class="xopts">${[0,1,2,3,4].map(i=>xOptBtn(q,i,XNUM[i],mode,done,pick,false,cut[i])).join("")}</div>`;
+  if(showWhy)h+=`<div class="xwhy">${esc(q.why)}</div>`;
+ } else {
+  if(judge)h+=`<div class="xstage"><b>✏️ 2단계 — ①~⑤ 줄을 하나씩 확인하고, 모두 맞으면 ○ 하나라도 틀리면 ✕</b></div>`+STEP3;
+  h+=`<div class="xwide"><table class="xtbl pick"><tr><th></th>${q.head.map(x=>`<th>${x}</th>`).join("")}${showWhy?"":'<th class="xs"></th>'}</tr>${q.rows.map((r,i)=>`<tr class="${(showWhy&&i===q.ans)?'ok':''} ${!showWhy&&cut[i]?'cut':''}"><td>${xOptBtn(q,i,XNUM[i],mode,done,pick,lockOpt,false,"xnum")}</td>${r.map(c=>`<td>${esc(c)}</td>`).join("")}${showWhy?"":judge?`<td class="xs">${OX(i)}</td>`:`<td class="xs"><button class="xstrike ${cut[i]?'on':''}" data-q="${q.id}" data-s="${i}" aria-label="${XNUM[i]} 지우기">✕</button></td>`}</tr>`).join("")}</table></div>`;
+  if(showWhy)h+=`<div class="xwhy">${esc(q.why)}</div>`;
+ }
+ if(rev&&pick!==q.ans)h+=`<div class="xfb no">내 답: ${pick==null?'(고르지 않음)':XNUM[pick]+' '+esc(xOptLabel(q,pick))} → 정답: ${XNUM[q.ans]} ${esc(xOptLabel(q,q.ans))}</div>`;
+ h+=`<div id="xf_${q.id}"></div></div>`;return h;}
+function xOptBtn(q,i,label,mode,done,pick,lock,isCut,cls){
+ const rev=mode==="review",ok=(done||rev)&&i===q.ans,bad=rev&&pick===i&&i!==q.ans,sel=mode==="paper"&&pick===i;
+ return `<button class="xopt ${cls||''} ${ok?'ok':''} ${bad?'bad':''} ${sel?'sel':''} ${isCut&&!done&&!rev?'cut':''}" data-q="${q.id}" data-i="${i}" ${done||rev||lock?'disabled':''}>${label}</button>`;}
+function xKeyNotes(q,all){const fd=XFOUND[q.id]||new Set(),done=all||xKeysDone(q);
+ const list=q.keys.map((k,i)=>done||fd.has(i)?`<li><mark class="xhl">${esc(k[0])}</mark> — ${esc(k[1])}</li>`:"").join("");
+ return list?`<ul class="xkl">${list}</ul>`:"";}
+
+/* ── 화면 ── */
+function renderExamPrac(){
+ const open=xAllDone()||xDemo();
+ if(!XMODE)XMODE=xAllDone()?"paper":"step";
+ if(XMODE==="paper"&&!open)XMODE="step";
+ const d=xDone(),fb=XS.xfull.best;
+ let h=`<p class="xintro">Ⅴ. 힘의 작용 · 선택형 ${XQ.length}문항(주제 7개 × 3문항) + 논술형 ${XN.length}문항. 먼저 <b>한 문제씩</b> 조건을 찾아 가며 풀고, ${XQ.length}문항을 모두 맞히면 <b>실전 모드</b>가 열려요. <b>논술형</b>은 언제든 연습할 수 있어요.</p>`;
+ if(xDemo())h+=`<div class="xdemo">${GUEST?'참관 둘러보기':'소장님 시범'} — 모든 모드가 열려 있고, 푼 기록은 저장되지 않아요.</div>`;
+ h+=`<div class="xmodes"><button class="${XMODE==='step'?'on':''}" data-xm="step">① 한 문제씩 연습 <span class="pill ${d>=XQ.length?'g':d?'w':''}">${d}/${XQ.length}</span></button>
+  <button class="${XMODE==='paper'?'on':''}" data-xm="paper" ${open?'':'disabled'}>② 실전 모드 ${open?(fb!=null?`<span class="pill g">최고 ${fb}/${XTOTAL}점</span>`:'<span class="pill">열림</span>'):`<span style="font-size:12px">🔒 ${XQ.length}문항을 모두 맞히면 열려요</span>`}</button>
+  <button class="${XMODE==='essay'?'on':''}" data-xm="essay">③ 논술형 연습 <span class="pill ${xnDone()>=XN.length?'g':xnDone()?'w':''}">${xnDone()}/${XN.length}</span></button></div>`;
+ h+=XMODE==="step"?xStepHTML():XMODE==="essay"?xnHTML():xPaperHTML();
+ xBody().innerHTML=h; xHead(); xBind(); if(XMODE==="essay")xnBind();
+ xBody().querySelectorAll("[data-xm]").forEach(b=>b.onclick=()=>{XMODE=b.dataset.xm;renderExamPrac();xTopScroll();});}
+
+function xStepHTML(){
+ if(XCUR<0||XCUR>=XQ.length)XCUR=0;
+ const q=XQ[XCUR],sv=XS.exam[q.id]||{};
+ let h=`<div class="xdots">${XQ.map((z,i)=>{const v=XS.exam[z.id];return `<button class="${i===XCUR?'cur':''} ${v&&v.ok?'ok':''}" data-xj="${i}" title="${z.topic}">${i+1}</button>`;}).join("")}</div>`;
+ if(XCUR===0&&!sv.ok&&!sv.t&&!xKeysDone(q))h+=`<div class="xcard"><h3>✏️ 처음 보는 정기시험, 이렇게 풀어요</h3><ol class="xsteps">
+  <li><b>조건부터 찾기</b> — ‘모눈 한 칸은 2 N’, ‘마찰은 무시한다’, ‘정지해 있다’, ‘있는 대로’처럼 답을 정하는 말을 먼저 찾아요</li>
+  <li><b>그림의 기호</b>(A, B, P, F₁, (가)~(다), ①~⑤)가 문제에서 모두 쓰인다는 걸 기억하기. 숫자에는 언제나 <b>단위</b>(N, cm, kg)가 붙어요</li>
+  <li>&lt;보기&gt;의 ㄱ, ㄴ, ㄷ이나 선택지 ①~⑤를 <b>하나씩 끝까지 읽고 ○/✕</b>로 판단한 다음, 답을 골라요</li></ol></div>`;
+ h+=`<div class="xpaper one"><div class="xhead"><b>${XCUR+1} / ${XQ.length}</b><span>${q.topic}</span></div>${xItemHTML(q,XCUR+1,"step")}
+  <div class="xnav"><button class="xbtn g" data-xj="${XCUR-1}" ${XCUR===0?'disabled':''}>← 이전 문제</button>${sv.ok&&!XRE[q.id]?`<button class="xbtn g" data-xre="${q.id}">🔁 이 문제 다시 풀기</button>`:""}${sv.ok&&!XRE[q.id]?`<button class="xbtn p" data-xj="${XCUR+1<XQ.length?XCUR+1:-1}">${XCUR+1<XQ.length?'다음 문제 →':(xAllDone()?'📝 실전 모드로 →':'안 푼 문제로 →')}</button>`:`<button class="xbtn g" data-xj="${XCUR+1}" ${XCUR+1>=XQ.length?'disabled':''}>건너뛰기 →</button>`}</div></div>`;
+ return h;}
+
+function xPaperHTML(){
+ if(!XPAPER)XPAPER={a:{},t0:Date.now(),sub:false};
+ const rev=XPAPER.sub,n=Object.keys(XPAPER.a).length;let h="";
+ if(rev){const r=XPAPER.res;h+=`<div class="xcard"><h3>📊 채점 결과 — <b>${r.s} / ${XTOTAL}점</b> <span style="font-size:13px;color:#9fb3c8">(${r.c}/${XQ.length}문항 · ${r.min}분)</span></h3>
+   <div class="xprog">${XTOPICS.map(t=>{const qs=XQ.filter(q=>q.topic===t),k=qs.filter(q=>XPAPER.a[q.id]===q.ans).length;return `<div><span>${t}</span><span class="pill ${k>=qs.length?'g':k?'w':''}">${k}/${qs.length}</span></div>`;}).join("")}</div>
+   <p style="margin-top:8px">${r.pts?`첫 실전 제출 보너스 +${r.pts}점이 들어갔어요. `:''}틀린 문항은 아래에서 내 답과 정답, 보기마다의 까닭을 확인해 봐.</p>
+   <button class="xbtn p" id="xAgain" style="margin-top:8px">🔁 다시 풀기</button></div>`;}
+ else h+=`<div class="xcard"><h3>📝 실전 모드 — 시험 시간처럼 쭉 풀어 보기</h3><p>조건 찾기·해설 없이 시험지처럼 풀어요. 선택지 옆 ✕는 시험지에 연필로 지우는 것처럼 쓸 수 있어요. 다 풀면 맨 아래 <b>제출하기</b>. 처음 제출할 때 맞힌 문항 수만큼 연습 점수를 받아요.</p>
+   <div class="xbar"><span>고른 답 <b id="xCnt">${n}</b> / ${XQ.length}</span><span>⏱ <b id="xClock">0:00</b></span></div></div>`;
+ h+=`<div class="xpaper"><div class="xhead"><b>2026학년도 2학기 과학 · ${rev?'실전 연습 채점':'실전 연습'}</b><span>Ⅴ. 힘의 작용 · ${XQ.length}문항 · ${XTOTAL}점</span></div><div class="xcols">`;
+ const seen=new Set();
+ XQ.forEach((q,i)=>{if(q.grp&&!seen.has(q.grp)){seen.add(q.grp);h+=`<div class="xgrpbox"><p class="xgrp"><b>${xGrpRange(q)}</b> ${esc(XG[q.grp].stem)} 물음에 답하시오.</p><div class="xfig xwide">${XG[q.grp].fig()}</div></div>`;}
+  h+=xItemHTML(q,i+1,rev?"review":"paper");});
+ h+=`</div>${rev?"":`<button class="xbtn p" id="xSubmit" style="width:100%;margin-top:14px">제출하기</button><div id="xSubMsg"></div>`}</div>`;
+ return h;}
+
+function xBind(){const B=xBody();
+ B.querySelectorAll("[data-xj]").forEach(b=>b.onclick=()=>{let j=+b.dataset.xj;
+  if(j===-1){if(xAllDone()){XMODE="paper";}else{j=XQ.findIndex(q=>!(XS.exam[q.id]&&XS.exam[q.id].ok));XCUR=j<0?0:j;}}else XCUR=j;
+  renderExamPrac();xTopScroll();});
+ B.querySelectorAll(".xw").forEach(w=>w.onclick=()=>xTap(w));
+ B.querySelectorAll("[data-xre]").forEach(b=>b.onclick=()=>{const id=b.dataset.xre;XRE[id]=1;XMARK[id]={};XCUT[id]={};XFOUND[id]=new Set();XMISS[id]=0;renderExamPrac();xTopScroll();});
+ B.querySelectorAll(".xshow").forEach(b=>b.onclick=()=>{const q=xItemById(b.dataset.q);XFOUND[q.id]=new Set(q.keys.map((k,i)=>i));xKeysFinished(q,true);});
+ B.querySelectorAll(".xox button").forEach(b=>b.onclick=()=>{const id=b.dataset.q,l=b.dataset.l,m=(XMARK[id]=XMARK[id]||{});m[l]=m[l]===b.dataset.m?undefined:b.dataset.m;xRedraw(id);});
+ B.querySelectorAll(".xstrike").forEach(b=>b.onclick=()=>{const id=b.dataset.q,c=(XCUT[id]=XCUT[id]||{});c[b.dataset.s]=!c[b.dataset.s];xRedraw(id);});
+ B.querySelectorAll(".xopt[data-i]").forEach(b=>b.onclick=()=>{if(XMODE==="paper")xPaperPick(b.dataset.q,+b.dataset.i);else xPick(b.dataset.q,+b.dataset.i);});
+ const sb=document.getElementById("xSubmit");if(sb)sb.onclick=xSubmit;
+ const ag=document.getElementById("xAgain");if(ag)ag.onclick=()=>{XPAPER=null;XMARK={};XCUT={};renderExamPrac();xTopScroll();};
+ xClock();}
+let XCLK=null;function xClock(){clearInterval(XCLK);const el=document.getElementById("xClock");if(!el||!XPAPER)return;
+ const f=()=>{const e=document.getElementById("xClock");if(!e){clearInterval(XCLK);return;}const s=Math.floor((Date.now()-XPAPER.t0)/1000);e.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");};f();XCLK=setInterval(f,1000);}
+function xRedraw(id){const q=XQ.find(z=>z.id===id),el=document.getElementById("xq_"+id);if(!el)return;const fe=document.getElementById("xf_"+id),f=fe?fe.innerHTML:"";
+ const mode=XMODE==="paper"?(XPAPER&&XPAPER.sub?"review":"paper"):"step";
+ const w=document.createElement("div");w.innerHTML=xItemHTML(q,XQ.indexOf(q)+1,mode);el.replaceWith(w.firstElementChild);const fn=document.getElementById("xf_"+id);if(fn)fn.innerHTML=f;xBind();}
+function xKeep(fn){const B=xBody(),y=B.scrollTop;fn();B.scrollTop=y;}
+
+function xTap(w){const id=w.dataset.q,q=xItemById(id),fd=(XFOUND[id]=XFOUND[id]||new Set());
+ if(w.dataset.k!=null){const k=+w.dataset.k;if(fd.has(k))return;fd.add(k);
+  if(fd.size>=q.keys.length){xKeysFinished(q,false);return;}
+  if(q.subs)xKeep(renderExamPrac);else xRedraw(id);const m=document.getElementById("xm_"+id);if(m)m.innerHTML=`<span style="color:#1f7a4d">✔ 찾았다! 남은 조건 ${q.keys.length-fd.size}개</span>`;return;}
+ XMISS[id]=(XMISS[id]||0)+1;w.classList.add("miss");setTimeout(()=>w.classList.remove("miss"),700);
+ const m=document.getElementById("xm_"+id);if(m)m.innerHTML=`🤔 ‘${esc(w.textContent)}’도 읽어야 할 말이지만, 이 문제에서 <b>답을 가르는 조건</b>은 따로 있어. <b>모눈 한 칸의 크기</b>, <b>‘정지해 있다’</b>, <b>‘마찰은 무시한다’</b>, <b>‘옳은 것만 있는 대로’</b>, 그림의 기호처럼 놓치면 틀리는 말을 찾아봐.`;
+ if(XMISS[id]===3){if(q.subs)xKeep(renderExamPrac);else xRedraw(id);setTimeout(()=>{const mm=document.getElementById("xm_"+id);if(mm)mm.innerHTML="막히면 ‘남은 조건 보여 줘’를 눌러도 돼.";},0);}}
+function xKeysFinished(q,shown){if(q.subs){if(!XNRE[q.id]){XS.essay[q.id]=XS.essay[q.id]||{};XS.essay[q.id].k=1;xSave();}xKeep(renderExamPrac);xToast(shown?"조건을 확인했어. 이제 써 보자!":"🔎 물음과 조건을 모두 찾았어!");return;}
+ if(!XRE[q.id]){XS.exam[q.id]=XS.exam[q.id]||{t:0};XS.exam[q.id].k=shown?2:1;xSave();}
+ xRedraw(q.id);const f=document.getElementById("xf_"+q.id);if(f)f.innerHTML="";
+ const el=document.querySelector(`#xq_${q.id} .xknotes`);if(el){el.open=true;}
+ xToast(shown?"조건을 확인했어. 이제 판단해 보자!":"🔎 조건을 모두 찾았어!");}
+
+function xPick(id,i){
+ const q=XQ.find(z=>z.id===id); const sv=XS.exam[id]||{t:0};
+ if(sv.ok&&!XRE[id])return;
+ if(XRE[id]){ /* 다시 풀기: 점수·첫 기록은 그대로 */
+  if(i===q.ans){delete XRE[id];sv.re=(sv.re||0)+1;XS.exam[id]=sv;xSave();XMARK[id]={};XCUT[id]={};
+   xLog(`연습 ${XQ.indexOf(q)+1}번 다시 풀기`,`${XNUM[i]} ${xOptLabel(q,i)}`,'다시 풀기 정답');
+   renderExamPrac();document.getElementById("xf_"+id).innerHTML=`<div class="xfb ok"><b>🎯 다시 풀기 정답! ${XNUM[i]} ${esc(xOptLabel(q,i))}</b><div class="small">점수는 처음 맞혔을 때만 들어가요. 보기마다 까닭을 다시 확인해 봐.</div></div>`;return;}
+  }
+ if(!XRE[id])sv.t=(sv.t||0)+1;
+ if(i===q.ans&&!XRE[id]){const p=sv.t===1?XPTS_FIRST:XPTS_RETRY; sv.ok=1;sv.p=p; XS.exam[id]=sv;
+   xLog(`연습 ${XQ.indexOf(q)+1}번 (${q.topic})`,`${XNUM[i]} ${xOptLabel(q,i)}`,sv.t===1?'첫 시도 정답':`${sv.t}번째 정답`);
+   xAdd(p); XMARK[id]={};XCUT[id]={};
+   renderExamPrac();
+   document.getElementById("xf_"+id).innerHTML=`<div class="xfb ok"><b>🎯 정답! ${XNUM[i]} ${esc(xOptLabel(q,i))}</b><div class="small">${q.kind==="bogi"?'보기마다':'선택지마다'} ○/✕ 까닭을 확인해 봐.</div></div>`;
+   if(xAllDone())setTimeout(()=>xToast(`📝 ${XQ.length}문항 완주! 실전 모드가 열렸어요`),1200);
+   return;}
+ XS.exam[id]=sv; xSave();
+ if(!XRE[id])xLog(`연습 ${XQ.indexOf(q)+1}번 (${q.topic})`,`${XNUM[i]} ${xOptLabel(q,i)}`,`${sv.t}번째 오답`);
+ let msg;
+ if(q.kind==="bogi"){const m=XMARK[id]||{},s=XSET[q.set][i];
+  const off=XL.some(l=>(m[l]==="x"&&s.includes(l))||(m[l]==="o"&&!s.includes(l)));
+  if(off)msg="네가 표시한 ○/✕와 고른 답이 서로 달라! ○로 판단한 보기만 모은 선택지를 골라 봐.";
+  else{const wrong=XL.filter((l,k)=>(m[l]==="o")!==!!q.bogi[k][1]).length;msg=`고른 답은 네 ○/✕ 판단과 맞아. 그렇다면 ㄱ, ㄴ, ㄷ 중 판단이 틀린 것이 <b>${wrong}개</b> 있어. 찾은 조건과 그림을 다시 확인해 봐.`;}}
+ else{const m=XMARK[id]||{},tr=k=>q.kind==="one"?!!q.opts[k][1]:k===q.ans,os=[0,1,2,3,4].filter(k=>m[k]==="o");
+  if(m[i]==="x")msg="네가 ✕로 판단한 선택지를 골랐어! ○로 판단한 것을 답으로 골라 봐.";
+  else if(os.length>1)msg=`○로 판단한 선택지가 <b>${os.length}개</b>(${os.map(k=>XNUM[k]).join(", ")})야. 답은 하나뿐이니 ○ 표시한 것끼리 다시 비교해 봐.`;
+  else{const wrong=[0,1,2,3,4].filter(k=>(m[k]==="o")!==tr(k)).length;msg=`①~⑤ 중 판단이 틀린 것이 <b>${wrong}개</b> 있어. ${q.hint||"찾은 조건과 그림을 다시 확인해 봐."}`;}}
+ const b=xBody().querySelector(`.xopt[data-q="${id}"][data-i="${i}"]`); if(b){b.classList.add("no");setTimeout(()=>b.classList.remove("no"),900);}
+ const t=xBody().querySelector(`#xq_${id} .xtop`); if(t&&!XRE[id]){if(!t.querySelector(".xtry"))t.insertAdjacentHTML("beforeend",`<span class="xtry"></span>`);t.querySelector(".xtry").textContent=sv.t+"번 시도";}
+ document.getElementById("xf_"+id).innerHTML=`<div class="xfb no">🔎 ${XNUM[i]}은(는) 아니야. ${msg}</div>`;}
+
+function xPaperPick(id,i){if(!XPAPER||XPAPER.sub)return;XPAPER.a[id]=XPAPER.a[id]===i?undefined:i;if(XPAPER.a[id]===undefined)delete XPAPER.a[id];
+ xRedraw(id);const c=document.getElementById("xCnt");if(c)c.textContent=Object.keys(XPAPER.a).length;}
+function xSubmit(){
+ const left=XQ.filter(q=>XPAPER.a[q.id]==null).length,msg=document.getElementById("xSubMsg"),bt=document.getElementById("xSubmit");
+ if(left&&!bt.dataset.ok){bt.dataset.ok=1;bt.textContent=`아직 고르지 않은 문항이 ${left}개 — 그래도 제출하기`;msg.innerHTML=`<p class="small" style="text-align:center">빈 문항: ${XQ.map((q,i)=>XPAPER.a[q.id]==null?(i+1)+"번":"").filter(Boolean).join(", ")}</p>`;return;}
+ const c=XQ.filter(q=>XPAPER.a[q.id]===q.ans).length,s=XQ.reduce((a,q)=>a+(XPAPER.a[q.id]===q.ans?q.pts:0),0),min=Math.max(1,Math.round((Date.now()-XPAPER.t0)/60000));
+ let pts=0; const xf=XS.xfull;
+ if(!xDemo()){if(!xf.n)pts=c; xf.n=(xf.n||0)+1; if(xf.first==null)xf.first=s; xf.best=Math.max(xf.best||0,s); xf.last=s;
+  xLog(`실전 모드 ${xf.n}회`,XQ.map((q,i)=>`${i+1}:${XPAPER.a[q.id]==null?'-':XNUM[XPAPER.a[q.id]]}`).join(" "),`${s}/${XTOTAL}점 (${c}/${XQ.length}) ${min}분`);
+  if(pts)xAdd(pts);else xSave();}
+ else{xf.best=Math.max(xf.best||0,s);}
+ XPAPER.sub=true;XPAPER.res={c,s,min,pts};clearInterval(XCLK);renderExamPrac();xTopScroll();}
+
+/* ═══ ③ 논술형 — 조건 찾기 → 쓰기 → 자동 점검 → 제출 후 예시 답안·채점 기준으로 스스로 채점 ═══ */
+function xnSv(n){return XS.essay[n.id]||{};}
+function xnDone(){return XN.filter(n=>XS.essay[n.id]&&XS.essay[n.id].ok).length;}
+function xnKeysDone(n){const sv=xnSv(n);return (!XNRE[n.id]&&(sv.k||sv.ok))||(XFOUND[n.id]&&XFOUND[n.id].size>=n.keys.length);}
+function xnAns(n,j,k){const d=XND[n.id]||{},sv=xnSv(n),src=(XNRE[n.id]?{}:(sv.a||{}));const key=k==null?j:j+"_"+k;return d[key]!=null?d[key]:(src[key]!=null?src[key]:"");}
+function xnHTML(){
+ if(XNCUR<0||XNCUR>=XN.length)XNCUR=0;
+ const n=XN[XNCUR],sv=xnSv(n),re=!!XNRE[n.id],done=sv.ok&&!re,keys=xnKeysDone(n),T=s=>xTapHTML(s,n,!keys);
+ let h=`<div class="xdots ess">${XN.map((z,i)=>{const v=XS.essay[z.id];return `<button class="${i===XNCUR?'cur':''} ${v&&v.ok?'ok':''}" data-xn="${i}" title="${z.topic}">논술 ${i+1}</button>`;}).join("")}</div>`;
+ if(XNCUR===0&&!sv.ok&&!keys)h+=`<div class="xcard"><h3>✍️ 논술형, 이렇게 써요</h3><ol class="xsteps">
+  <li><b>물음과 조건부터</b> — (1), (2)마다 <b>무엇을 몇 가지</b> 쓰라는지, &lt;조건&gt;에 <b>꼭 넣을 말</b>이 무엇인지 먼저 찾아요</li>
+  <li>계산은 <b>식 → 답(단위)</b>, 설명은 <b>근거 → 결론</b>으로: “~이므로 ~이다.”</li>
+  <li>다 쓰면 <b>자동 점검</b>으로 빠진 요소를 확인하고, 제출한 뒤 <b>예시 답안과 채점 기준</b>으로 내 답을 스스로 채점해요</li></ol></div>`;
+ h+=`<div class="xpaper one"><div class="xhead"><b>논술형 ${XNCUR+1} / ${XN.length}</b><span>${n.topic}</span></div><div class="xq" id="xn_${n.id}">
+  <div class="xtop"><span class="xtopic">${n.topic}</span>${re?'<span class="xtry">🔁 다시 쓰기 중 (점수 없음)</span>':done?`<span class="xstamp">제출 완료${sv.p?' +'+sv.p:''}</span>`:''}</div>
+  <p class="xstem"><b class="qn">${XNCUR+1}.</b>${T(n.stem)} 물음에 답하시오. <span class="xp">[${n.pts}점]</span></p><div class="xfig xwide">${n.fig()}</div>`;
+ n.subs.forEach((s,j)=>{h+=`<p class="xq2"><b>(${j+1})</b> ${T(s.q)} <span class="xp">[${s.pts}점]</span></p>`;
+  if(s.cond)h+=`<div class="xbogi"><span class="lb">조 건</span>${s.cond.map(c=>`<div class="xbl"><span class="t">◦ ${T(c)}</span></div>`).join("")}</div>`;
+  if(keys){
+   if(s.type==="pick")h+=`<div class="xpick">${s.picks.map((p,k)=>`<label>${p[0]}: <select data-xna="${n.id}" data-j="${j}" data-k="${k}" ${done?'disabled':''}><option value="">고르기</option>${p[1].map(o=>`<option ${xnAns(n,j,k)===o?'selected':''}>${o}</option>`).join("")}</select></label>`).join("")}</div>`;
+   else h+=`<textarea class="xta" data-xna="${n.id}" data-j="${j}" ${done?'readonly':''} placeholder="${esc(s.ph||'')}">${esc(xnAns(n,j))}</textarea>`;
+   const ck=XNCK[n.id]&&XNCK[n.id][j];if(ck&&!done)h+=`<div class="xfb ${ck.pass?'ok':'no'}"><b>${ck.pass?'✔ 점검 통과':'✦ 점검 '+ck.got+'/'+ck.need}</b><ul class="xck">${ck.msgs.map(m=>`<li class="${m.y?'y':'n'}">${esc(m.m)}</li>`).join("")}</ul></div>`;}});
+ if(!keys){const k=XFOUND[n.id]?XFOUND[n.id].size:0;
+  h+=`<div class="xstage s1"><b>🔎 1단계 — 물음과 조건 찾기</b> <span class="small">무엇을 써야 하는지, 꼭 넣을 말이 무엇인지 위에서 찾아 눌러 봐 (<b>${k}/${n.keys.length}</b>)</span>${(XMISS[n.id]||0)>=3?`<button class="xshow" data-q="${n.id}">남은 조건 보여 줘</button>`:""}<div id="xm_${n.id}" class="small"></div>${xKeyNotes(n)}</div>`;}
+ else if(!done){h+=`<details class="xknotes"><summary>🔎 찾은 조건 ${n.keys.length}개 다시 보기</summary>${xKeyNotes(n,true)}</details>
+  <div class="xstage"><b>✍️ 2단계 — 쓰고 점검받기</b> <span class="small">모든 물음이 점검을 통과하면 제출할 수 있어요${re||xDemo()?'':` · 처음 제출하면 +${XN_PTS}점`}</span></div>
+  <div class="xnav"><button class="xbtn g" id="xnChk">🔍 자동 점검</button>${!GUEST?'<button class="xbtn s" id="xnAI">🔎 AI 코치 피드백</button>':''}<button class="xbtn p" id="xnSub" ${XNCK[n.id]&&XNCK[n.id].all?'':'disabled'}>제출하기</button></div><div id="xnAIout"></div>`;}
+ else{h+=`<div class="xstage"><b>📋 예시 답안과 채점 기준 — 내 답을 스스로 채점해 봐</b></div>
+  ${n.model.map((m,j)=>`<div class="xwhy"><b>(${j+1}) 예시 답안</b> ${esc(m)}</div>`).join("")}
+  <table class="xtbl xrub"><tr><th>채점 기준</th><th>배점</th><th>내 답</th></tr>${n.rubric.map((r,i)=>`<tr><td style="text-align:left">${esc(r[0])}</td><td>${r[1]}</td><td><input type="checkbox" data-xself="${n.id}" data-i="${i}" ${(sv.self||[]).includes(i)?'checked':''} aria-label="충족"></td></tr>`).join("")}
+   <tr><th style="text-align:right">내가 매긴 점수</th><th colspan="2" id="xnSelf">${(sv.self||[]).reduce((a,i)=>a+n.rubric[i][1],0)} / ${n.pts}점</th></tr></table>
+  <p class="small">AI나 자동 점검보다 <b>채점 기준표로 내 답을 다시 읽어 보는 것</b>이 시험 준비에 가장 좋아요. 빠진 요소가 있으면 ‘다시 쓰기’로 고쳐 써 봐.</p>
+  <div class="xnav">${!GUEST?'<button class="xbtn s" id="xnAI">🔎 AI 코치 피드백</button>':'<span></span>'}<button class="xbtn g" data-xnre="${n.id}">🔁 다시 쓰기</button></div><div id="xnAIout"></div>`;}
+ h+=`</div><div class="xnav"><button class="xbtn g" data-xn="${XNCUR-1}" ${XNCUR===0?'disabled':''}>← 이전</button><button class="xbtn g" data-xn="${XNCUR+1}" ${XNCUR+1>=XN.length?'disabled':''}>다음 →</button></div></div>`;
+ return h;}
+function xnBind(){const B=xBody();
+ B.querySelectorAll("[data-xn]").forEach(b=>b.onclick=()=>{XNCUR=+b.dataset.xn;renderExamPrac();xTopScroll();});
+ B.querySelectorAll("[data-xna]").forEach(el=>{const f=()=>{const id=el.dataset.xna,key=el.dataset.k!=null?el.dataset.j+"_"+el.dataset.k:el.dataset.j;(XND[id]=XND[id]||{})[key]=el.value;
+   if(XNCK[id]){XNCK[id].all=false;const sb=document.getElementById("xnSub");if(sb)sb.disabled=true;}};el.oninput=f;el.onchange=f;});
+ const n=XN[XNCUR];
+ const ck=document.getElementById("xnChk");if(ck)ck.onclick=()=>{XNCK[n.id]=xnCheck(n);xKeep(renderExamPrac);const sb=document.getElementById("xnSub");if(sb)sb.scrollIntoView({block:"center"});};
+ const sb=document.getElementById("xnSub");if(sb)sb.onclick=()=>xnSubmit(n);
+ const ai=document.getElementById("xnAI");if(ai)ai.onclick=()=>xCoach(`논술 연습 ${XNCUR+1}`,n.ai,xnText(n),document.getElementById("xnAIout"));
+ B.querySelectorAll("[data-xself]").forEach(c=>c.onchange=()=>{const sv=XS.essay[n.id];sv.self=[...B.querySelectorAll("[data-xself]")].filter(x=>x.checked).map(x=>+x.dataset.i);
+  document.getElementById("xnSelf").textContent=sv.self.reduce((a,i)=>a+n.rubric[i][1],0)+" / "+n.pts+"점";xSave();});
+ B.querySelectorAll("[data-xnre]").forEach(b=>b.onclick=()=>{const id=b.dataset.xnre;XNRE[id]=1;XND[id]={};XNCK[id]=null;XFOUND[id]=new Set();XMISS[id]=0;renderExamPrac();xTopScroll();});}
+function xnText(n){return n.subs.map((s,j)=>`(${j+1}) `+(s.type==="pick"?s.picks.map((p,k)=>p[0]+": "+(xnAns(n,j,k)||"(안 고름)")).join(", "):xnAns(n,j))).join("\n");}
+function xnCheck(n){const r={all:true};
+ n.subs.forEach((s,j)=>{let c;
+  if(s.type==="pick"){const msgs=s.picks.map((p,k)=>{const v=xnAns(n,j,k);return v?{y:1,m:`${p[0]} 골랐음`}:{y:0,m:`${p[0]}을(를) 골라 주세요`};});c={pass:msgs.every(m=>m.y),got:msgs.filter(m=>m.y).length,need:msgs.length,msgs};}
+  else c=xCheckWrite(xnAns(n,j),s.spec);
+  r[j]=c;if(!c.pass)r.all=false;});
+ return r;}
+function xnSubmit(n){
+ const ck=xnCheck(n);XNCK[n.id]=ck;if(!ck.all){xKeep(renderExamPrac);return;}
+ const sv=XS.essay[n.id]||{},a={};
+ n.subs.forEach((s,j)=>{if(s.type==="pick")s.picks.forEach((p,k)=>a[j+"_"+k]=xnAns(n,j,k));else a[j]=xnAns(n,j);});
+ const pickOk=n.subs.every((s,j)=>s.type!=="pick"||s.picks.every((p,k)=>a[j+"_"+k]===p[2]));
+ const first=!sv.ok;sv.a=a;sv.k=1;sv.n=(sv.n||0)+1;sv.self=[];
+ if(first){sv.ok=1;sv.p=xDemo()?0:XN_PTS;}
+ XS.essay[n.id]=sv;delete XNRE[n.id];XND[n.id]={};XNCK[n.id]=null;
+ xLog(`논술 연습 ${XN.indexOf(n)+1}${first?'':' 다시 쓰기'}`,xnText(n),pickOk?'고르기 정답':'고르기 오답 있음');
+ if(first&&!xDemo())xAdd(XN_PTS);else xSave();
+ renderExamPrac();xTopScroll();
+ xToast(first?"✍️ 제출! 이제 채점 기준으로 스스로 채점해 봐":"✍️ 다시 쓴 답을 제출했어");}
+
+/* 열기·닫기 */
+$('exmX').addEventListener('click',exmClose);
+
+/* ═══ 소장님 화면 — 📝 시험 연습 (반별 진행 · 문항별 첫 시도 정답률 · 실전 점수 · 논술 답) ═══ */
+let XTD=null;
+function xTeacher(){const box=$('tBody'),cls=$('tCls').value;
+ if(!cls){box.innerHTML='<div class="empty">위에서 반을 먼저 고르세요. <button class="ghost" style="padding:6px 12px;margin-left:6px" onclick="exmOpen()">📝 연습실 시범으로 열기</button></div>';return;}
+ call({action:'examList',pin:PIN,cls:cls},function(r){XTD=r;xTeacherDraw();},
+  function(err){box.innerHTML='<div class="empty">'+(/알 수 없는 요청/.test(String(err))?'소장님이 서버를 새로 배포하면 열리는 화면입니다. (Code.gs에 시험 연습 부분을 붙여 넣은 뒤 새 배포)':esc(err))+'<br><br><button class="ghost" style="padding:6px 12px" onclick="exmOpen()">📝 연습실 시범으로 열기</button></div>';});}
+function xTeacherDraw(){const box=$('tBody'),items=((XTD||{}).items||[]).slice().sort((a,b)=>Number(a.num)-Number(b.num));
+ const rows=items.map(x=>{let d={};try{d=JSON.parse(x.json||'{}')||{};}catch(e){}return {x,d,ex:d.exam||{},es:d.essay||{},xf:d.xfull||{}};});
+ let h='<div class="count">참여 '+rows.length+'명 · 학생 기기에서 저장될 때마다 갱신됩니다. <button class="ghost" style="padding:4px 10px;font-size:12.5px" onclick="exmOpen()">📝 연습실 시범으로 열기</button></div>';
+ /* 문항별 첫 시도 정답률 */
+ h+='<div style="background:#fff;border-radius:10px;padding:10px 12px;margin:8px 0;overflow-x:auto"><div style="font-weight:800;font-size:13.5px;margin-bottom:6px">문항별 — 처음에 맞힌 학생 / 푼 학생 (낮을수록 수업에서 다시 짚을 문항)</div><table style="border-collapse:collapse;font-size:12.5px;min-width:640px"><tr>';
+ XQ.forEach((q,i)=>{h+='<th style="padding:3px 5px;border-bottom:1px solid #d6dde5" title="'+esc(q.topic)+'">'+(i+1)+'</th>';});h+='</tr><tr>';
+ XQ.forEach(q=>{const tried=rows.filter(r=>r.ex[q.id]&&r.ex[q.id].t).length,first=rows.filter(r=>r.ex[q.id]&&r.ex[q.id].ok&&r.ex[q.id].t===1).length,p=tried?first/tried:null;
+  h+='<td style="text-align:center;padding:4px 5px;'+(p!=null&&p<0.5?'background:#fde8e6;color:#b3261e;font-weight:800':'')+'">'+(tried?first+'/'+tried:'-')+'</td>';});
+ h+='</tr></table><div style="font-size:12px;color:#65788e;margin-top:4px">'+XTOPICS.map((t,k)=>(k*3+1)+'~'+(k*3+3)+' '+t).join(' · ')+'</div></div>';
+ h+='<table style="width:100%;border-collapse:collapse;font-size:12.5px;background:#fff;border-radius:10px;overflow:hidden"><tr style="background:#eef1f4"><th style="padding:6px 4px;text-align:left">번호 이름</th><th>한 문제씩</th><th>처음에 맞힘</th><th>실전 (첫/최고)</th><th>논술 제출 · 자기 채점</th><th>연습 점수</th><th>최근</th></tr>';
+ rows.forEach(r=>{const ok=XQ.filter(q=>r.ex[q.id]&&r.ex[q.id].ok).length,f1=XQ.filter(q=>r.ex[q.id]&&r.ex[q.id].ok&&r.ex[q.id].t===1).length;
+  const es=XN.map((n,i)=>{const v=r.es[n.id];if(!v||!v.ok)return '논'+(i+1)+' -';const s=(v.self||[]).reduce((a,k)=>a+n.rubric[k][1],0);return '논'+(i+1)+' '+s+'/'+n.pts;}).join(' · ');
+  h+='<tr style="border-top:1px solid #eef2f7"><td style="padding:5px 4px;white-space:nowrap">'+esc(r.x.num)+'번 '+esc(r.x.name||'')+'</td><td style="text-align:center">'+ok+'/'+XQ.length+'</td><td style="text-align:center">'+f1+'</td><td style="text-align:center">'+(r.xf.n?esc(r.xf.first)+' / '+esc(r.xf.best)+'점 ('+r.xf.n+'회)':'-')+'</td><td style="text-align:center">'+es+
+   (XN.some(n=>r.es[n.id]&&r.es[n.id].a)?' <button class="ghost" style="padding:2px 8px;font-size:12px" data-xtn="'+esc(r.x.num)+'">답 보기</button>':'')+'</td><td style="text-align:center">'+(r.d.pts||0)+'</td><td style="white-space:nowrap;color:#65788e">'+esc(r.x.time||'')+'</td></tr>'+
+   '<tr class="hide" id="xtn_'+esc(r.x.num)+'"><td colspan="7" style="padding:6px 10px;background:#f8fafc;font-size:12.5px;line-height:1.6">'+XN.map((n,i)=>{const v=r.es[n.id];if(!v||!v.a)return '';
+     return '<div style="margin:4px 0"><b>논술 '+(i+1)+' · '+esc(n.topic)+'</b><br>'+n.subs.map((s,j)=>'('+(j+1)+') '+(s.type==='pick'?s.picks.map((p,k)=>esc(p[0])+': '+esc(v.a[j+'_'+k]||'-')+(v.a[j+'_'+k]===p[2]?' ✔':' ✘')).join(', '):esc(v.a[j]||''))).join('<br>')+'</div>';}).join('')+'</td></tr>';});
+ h+='</table>';
+ if(!rows.length)h+='<div class="empty">아직 이 반에서 시험 연습을 저장한 학생이 없어요.</div>';
+ box.innerHTML=h;
+ box.querySelectorAll('[data-xtn]').forEach(b=>b.onclick=()=>{const t=$('xtn_'+b.dataset.xtn);if(t)t.classList.toggle('hide');});}
+
 </script>
 </body>
 </html>
